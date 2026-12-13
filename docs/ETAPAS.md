@@ -21,18 +21,38 @@ As duas partes se conectam pela interface `ContaRepository`, definida em [CONTRA
 | Menu principal e navegação | Ruan | Q1 |
 | Tela Cadastrar Pessoa (autocomplete) | Ruan | Q2 |
 | Tela Lançar Despesas (CheckBox + Spinner) | Ruan | Q3 |
-| Tela Ratear (lista) | **Guilherme**, com revisão do Ruan | Q4 |
+| Tela Ratear (lista) | **Guilherme** | Q4 |
 | SQLite: `BancoHelper` e as 3 tabelas | **Guilherme** | Q2, Q3 |
 | `SqliteContaRepository` | **Guilherme** | Q2, Q3, Q4 |
 | Cálculo do rateio (`Rateio`) e teste | **Guilherme** | Q4 |
 | `FakeContaRepository` (dados falsos) | Ruan | — |
 
+**Code review cruzado:** todo código entra em `main` só depois da revisão do parceiro.
+
+- **Guilherme** revisa o que o **Ruan** faz (as telas).
+- **Ruan** revisa o que o **Guilherme** faz (banco, repositório, rateio e a tela Ratear).
+
+Como funciona a revisão está na seção [Code review](#code-review).
+
 ## Documentos
 
 - [CONTRATOS.md](CONTRATOS.md): esquema SQL, interface Kotlin, regras de validação e regra do rateio.
-- [Modelo de dados (ER)](diagramas/er.html)
-- [Classes](diagramas/classes.html)
-- [Sequência do rateio](diagramas/sequencia-rateio.html)
+
+## Diagramas
+
+As versões em HTML ficam em [`diagramas/`](diagramas/). As imagens abaixo foram exportadas delas.
+
+### Modelo de dados (ER)
+
+![Modelo de dados: tabelas todasAsPessoas, pessoaParaRatear e despesas](diagramas/er.png)
+
+### Classes
+
+![Classes: Telas chamam a interface ContaRepository, implementada por SqliteContaRepository](diagramas/classes.png)
+
+### Sequência do rateio (Questão 4)
+
+![Sequência: da tela de rateio até a lista com o valor de cada pessoa](diagramas/sequencia-rateio.png)
 
 ---
 
@@ -81,6 +101,7 @@ Branch: `feat/banco`
 - [ ] `object Rateio` com a regra de [CONTRATOS.md §4](CONTRATOS.md#4-regra-do-rateio).
 - [ ] Teste unitário de `Rateio` com o exemplo do enunciado. Resultado esperado: 20 / 20 / 30.
 - [ ] Nos intervalos, assistir a aula de Compose.
+- [ ] Abrir o PR de `feat/banco`. **Revisão: Ruan.**
 
 ### Ruan: menu e esqueleto das telas
 
@@ -90,11 +111,13 @@ Branch: `feat/telas`
 - [ ] Menu principal com 3 botões: Cadastrar Pessoas, Lançar Despesas, Ratear Conta (**Q1**).
 - [ ] Navegação entre as telas.
 - [ ] Esqueleto das 3 telas recebendo um `ContaRepository`.
+- [ ] Abrir o PR de `feat/telas`. **Revisão: Guilherme.**
 
 **Pronto quando:**
 
 - o teste do rateio passa (Guilherme);
-- dá para navegar pelas telas usando o repositório falso (Ruan).
+- dá para navegar pelas telas usando o repositório falso (Ruan);
+- os dois PRs foram revisados, aprovados e mergeados em `main`.
 
 ---
 
@@ -106,7 +129,7 @@ Branch: `feat/telas`
 
 - [ ] `RateioScreen`: uma `LazyColumn` com nome e valor de cada pessoa, em reais com 2 casas.
 - [ ] Quando a lista vier vazia, mostrar um aviso pedindo para cadastrar pessoas (é o `ALT` do [diagrama de sequência](diagramas/sequencia-rateio.html)).
-- [ ] Abrir um PR e pedir revisão do Ruan.
+- [ ] Abrir o PR (branch `feat/tela-rateio`). **Revisão: Ruan.**
 
 ### Ruan: Cadastrar Pessoa (Q2) e Lançar Despesas (Q3)
 
@@ -119,15 +142,15 @@ Branch: `feat/telas`
   - lista **Quem Paga** com os nomes de `listarPessoasRateio`;
   - quando a despesa for compartilhada, **Quem Paga fica desabilitado** e vai `null`;
   - o botão **Adicionar Despesa** chama `adicionarDespesa`.
+- [ ] Abrir um PR por tela (`feat/tela-cadastro`, `feat/tela-despesa`). **Revisão: Guilherme.**
 
-**Pronto quando:** as 4 telas funcionam com o repositório falso.
+**Pronto quando:** as 4 telas funcionam e os PRs da etapa foram revisados, aprovados e mergeados.
 
 ---
 
 ## Etapa 3: Integração (Guilherme e Ruan)
 
-- [ ] Fazer o merge de `feat/banco` e `feat/telas` em `main`.
-- [ ] Trocar `FakeContaRepository` por `SqliteContaRepository`.
+- [ ] Trocar `FakeContaRepository` por `SqliteContaRepository` (branch `feat/integracao`; quem abrir o PR, o outro revisa).
 - [ ] Refazer no app o exemplo do enunciado e conferir os valores 20 / 20 / 30.
 - [ ] **Ciclo de vida** (é o tema da avaliação): girar a tela com campos preenchidos. Nada pode se perder. Usar `rememberSaveable` ou um `ViewModel`.
 - [ ] Testar os casos de borda:
@@ -152,7 +175,44 @@ Branch: `feat/telas`
 
 ## Como trabalhar no Git
 
-- `main` só recebe código que compila.
-- Cada um trabalha na própria branch (`feat/banco`, `feat/telas`) e entra em `main` por Pull Request.
-- O outro revisa o PR antes do merge. Para o Guilherme, revisar os PRs do Ruan também é uma forma de aprender Compose.
+- `main` só recebe código que compila e que foi revisado.
+- Cada tarefa tem sua branch (`feat/...`) e entra em `main` por Pull Request.
 - Mensagens de commit curtas e no imperativo: `adiciona tabela despesas`, `cria tela de rateio`.
+
+## Code review
+
+| Autor | Revisor | O que revisa |
+|---|---|---|
+| Ruan | **Guilherme** | Menu, navegação, `FakeContaRepository`, telas Cadastrar Pessoa e Lançar Despesas |
+| Guilherme | **Ruan** | `BancoHelper`, `SqliteContaRepository`, `Rateio` e teste, tela Ratear |
+
+### Fluxo
+
+1. O autor abre o PR com uma descrição curta: o que fez, como testar e um print, se for tela.
+2. O revisor lê o código e roda o app na branch.
+3. O revisor aprova ou pede mudanças, com comentários na linha do problema.
+4. O autor corrige e responde cada comentário.
+5. Com o PR aprovado, **o autor** faz o merge.
+
+**Prazo:** revisar em até 1 dia, para não travar o parceiro.
+
+### Checklist do revisor
+
+**Para todo PR:**
+
+- [ ] Compila e roda.
+- [ ] Faz o que a tarefa pede, e só isso.
+- [ ] Segue [CONTRATOS.md](CONTRATOS.md): nomes, assinaturas e regras.
+- [ ] Os nomes de variáveis e funções explicam o que fazem.
+
+**PR de banco ou regra (Ruan revisa):**
+
+- [ ] O SQL usa `?` / `ContentValues`, nunca concatena texto do usuário.
+- [ ] As validações com `require(...)` estão nas funções.
+- [ ] O teste do rateio passa com o exemplo 20 / 20 / 30.
+
+**PR de tela (Guilherme revisa):**
+
+- [ ] A tela valida a entrada antes de chamar o repositório e mostra a mensagem ao usuário.
+- [ ] Girar a tela não perde o que foi digitado.
+- [ ] O caso de borda da tela foi tratado (lista vazia, valor inválido, Quem Paga sem escolha).
