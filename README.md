@@ -4,7 +4,7 @@ App Android para dividir a conta de uma refeição em grupo. Despesas compartilh
 
 Avaliação de Android Aplicado (Ciclo de Vida, SQLite e Listas), feita em dupla.
 
-- **Stack:** Kotlin, Jetpack Compose, SQLite (`SQLiteOpenHelper`)
+- **Stack:** Kotlin, Android Views (layouts XML + Activities), SQLite (`SQLiteOpenHelper`)
 - **Plano de trabalho:** [docs/ETAPAS.md](docs/ETAPAS.md)
 - **Contratos de dados:** [docs/CONTRATOS.md](docs/CONTRATOS.md)
 - **Diagramas** (abrir no navegador):
