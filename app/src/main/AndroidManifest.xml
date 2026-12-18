@@ -22,15 +22,15 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".cadastroActivity"
+            android:name=".CadastroActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".despesasActivity"
+            android:name=".DespesasActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".rateioActivity"
+            android:name=".RateioActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

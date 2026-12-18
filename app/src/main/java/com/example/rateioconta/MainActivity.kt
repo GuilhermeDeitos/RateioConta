@@ -7,8 +7,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.rateioconta.database.SqliteContaRepository
-import com.example.rateioconta.entity.Despesa
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,17 +24,17 @@ class MainActivity : AppCompatActivity() {
         val btnRateio = findViewById<Button>(R.id.btnRatearConta)
 
         btnCadastro.setOnClickListener {
-            val intent = Intent(this, cadastroActivity::class.java)
+            val intent = Intent(this, CadastroActivity::class.java)
             startActivity(intent)
         }
 
         btnDespesas.setOnClickListener {
-            val intent = Intent(this, despesasActivity::class.java)
+            val intent = Intent(this, DespesasActivity::class.java)
             startActivity(intent)
         }
 
         btnRateio.setOnClickListener {
-            val intent = Intent(this, rateioActivity::class.java)
+            val intent = Intent(this, RateioActivity::class.java)
             startActivity(intent)
         }
     }

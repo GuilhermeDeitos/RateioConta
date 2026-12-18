@@ -3,6 +3,7 @@ package com.example.rateioconta.database
 import android.content.Context
 import com.example.rateioconta.entity.Despesa
 import com.example.rateioconta.entity.Pessoa
+import com.example.rateioconta.domain.Rateio
 
 class SqliteContaRepository(context: Context) : ContaRepository {
 
@@ -30,7 +31,10 @@ class SqliteContaRepository(context: Context) : ContaRepository {
     }
 
     override fun ratear(): List<Pair<Pessoa, Double>> {
-        TODO("Not yet implemented")
+        val despesas = banco.listarDespesas()
+        val pessoas = listarPessoasRateio()
+        return Rateio.calcular(pessoas, despesas)
+
     }
 
 }
