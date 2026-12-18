@@ -1,9 +1,45 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Base application theme. Cores claras/escuras vêm de values/colors.xml e values-night/colors.xml -->
     <style name="Base.Theme.RateioConta" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/azul</item>
+        <item name="colorOnPrimary">@color/sobre_azul</item>
+        <item name="colorPrimaryContainer">@color/azul_container</item>
+        <item name="colorOnPrimaryContainer">@color/sobre_azul_container</item>
+        <item name="colorSecondaryContainer">@color/azul_container</item>
+        <item name="colorOnSecondaryContainer">@color/sobre_azul_container</item>
+        <item name="android:colorBackground">@color/fundo</item>
+        <item name="colorSurface">@color/fundo</item>
+        <item name="materialButtonStyle">@style/Widget.RateioConta.Botao</item>
     </style>
 
     <style name="Theme.RateioConta" parent="Base.Theme.RateioConta" />
+
+    <style name="ShapeAppearance.RateioConta.Botao" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="Widget.RateioConta.Botao" parent="Widget.Material3.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.RateioConta.Botao</item>
+        <item name="android:minHeight">56dp</item>
+    </style>
+
+    <style name="Widget.RateioConta.Botao.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.RateioConta.Botao</item>
+        <item name="android:minHeight">56dp</item>
+    </style>
+
+    <style name="Widget.RateioConta.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/barra</item>
+        <item name="titleTextColor">@color/white</item>
+        <item name="navigationIconTint">@color/white</item>
+        <item name="titleCentered">true</item>
+    </style>
+
+    <style name="Widget.RateioConta.Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">8dp</item>
+        <item name="boxCornerRadiusTopEnd">8dp</item>
+        <item name="boxCornerRadiusBottomStart">8dp</item>
+        <item name="boxCornerRadiusBottomEnd">8dp</item>
+    </style>
 </resources>

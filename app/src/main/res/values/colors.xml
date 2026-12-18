@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="azul">#FF1F5EDB</color>
+    <color name="sobre_azul">#FFFFFFFF</color>
+    <color name="azul_container">#FFDCE6FF</color>
+    <color name="sobre_azul_container">#FF0B2A6B</color>
+    <color name="fundo">#FFF6F8FC</color>
+    <!-- Barra superior fica azul escuro nos dois modos, com ícones claros -->
+    <color name="barra">#FF1F5EDB</color>
 </resources>

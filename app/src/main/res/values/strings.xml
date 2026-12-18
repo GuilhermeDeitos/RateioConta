@@ -1,17 +1,28 @@
 <resources>
-    <string name="app_name">RateioConta</string>
+    <string name="app_name" translatable="false">RateioConta</string>
     <string name="cadastro_pessoas">Cadastro de pessoas</string>
     <string name="lancar_despesas">Lançar despesas</string>
-    <string name="ratear_conta">Ratear Conta</string>
+    <string name="ratear_conta">Ratear conta</string>
+    <string name="voltar">Voltar</string>
 
     <string name="nome">Nome</string>
     <string name="cadastrar">Cadastrar</string>
+    <string name="exemplo_nome">Ex.: Maria</string>
 
-    <string name="valor">Valor:</string>
+    <string name="valor">Valor</string>
+    <string name="prefixo_moeda" translatable="false">R$</string>
     <string name="despesa_compartilhada">Despesa compartilhada</string>
-    <string name="quem_paga">Quem paga:</string>
-    <string name="adicionar_despesa">Adicionar Despesa</string>
+    <string name="quem_paga">Quem paga</string>
+    <string name="adicionar_despesa">Adicionar despesa</string>
 
     <string name="aviso_rateio_vazio">Nenhuma pessoa no rateio.\nCadastre pessoas e lance despesas para ver quanto cada um paga.</string>
-    <string name="item_rateio">%1$s: %2$s</string>
+    <string name="item_rateio" translatable="false">%1$s: %2$s</string>
+
+    <string name="msg_digite_nome">Por favor, digite um nome</string>
+    <string name="msg_pessoa_cadastrada">Pessoa cadastrada com sucesso!</string>
+    <string name="msg_nome_duplicado">Nome já cadastrado!</string>
+    <string name="msg_informe_valor">Informe um valor</string>
+    <string name="msg_selecione_pessoa">Selecione a pessoa</string>
+    <string name="msg_despesa_lancada">Despesa lançada com sucesso!</string>
+    <string name="msg_erro">Erro: %1$s</string>
 </resources>

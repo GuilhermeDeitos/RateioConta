@@ -11,7 +11,7 @@ object Rateio {
 
         return pessoas.map { pessoa ->
             val partePessoa = despesas.filter { it.quemPaga == pessoa }.sumOf { it.valor }
-            pessoa to partePessoa + parteComum
+            pessoa to (partePessoa + parteComum)
         }
 
 
