@@ -4,7 +4,9 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
-import android.widget.EditText
+import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
+import android.widget.Filter
 import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
@@ -33,8 +35,25 @@ class CadastroActivity : AppCompatActivity() {
 
         val repository = ContaRepository.getInstance(this)
 
-        val etNome = findViewById<EditText>(R.id.etNome)
+        val etNome = findViewById<AutoCompleteTextView>(R.id.etNome)
         val btnCadastrar = findViewById<Button>(R.id.btnCadastrar)
+
+        // O AutoCompleteTextView chama o filtro a cada letra, fora da thread principal; o filtro consulta o banco
+        etNome.setAdapter(object : ArrayAdapter<String>(this, android.R.layout.simple_dropdown_item_1line) {
+            override fun getFilter() = object : Filter() {
+                override fun performFiltering(texto: CharSequence?) = FilterResults().apply {
+                    val sugestoes = repository.buscarSugestoes(texto?.toString().orEmpty())
+                    values = sugestoes
+                    count = sugestoes.size
+                }
+
+                @Suppress("UNCHECKED_CAST")
+                override fun publishResults(texto: CharSequence?, resultados: FilterResults) {
+                    clear()
+                    addAll(resultados.values as List<String>)
+                }
+            }
+        })
 
         btnCadastrar.setOnClickListener {
             val nome = etNome.text.toString().trim()
