@@ -1,0 +1,25 @@
+<resources>
+    <string name="cadastro_pessoas">People</string>
+    <string name="lancar_despesas">Add expenses</string>
+    <string name="ratear_conta">Split the bill</string>
+    <string name="voltar">Back</string>
+
+    <string name="nome">Name</string>
+    <string name="cadastrar">Register</string>
+    <string name="exemplo_nome">E.g.: Mary</string>
+
+    <string name="valor">Amount</string>
+    <string name="despesa_compartilhada">Shared expense</string>
+    <string name="quem_paga">Who pays</string>
+    <string name="adicionar_despesa">Add expense</string>
+
+    <string name="aviso_rateio_vazio">No one in the split yet.\nAdd people and expenses to see how much each person pays.</string>
+
+    <string name="msg_digite_nome">Please enter a name</string>
+    <string name="msg_pessoa_cadastrada">Person registered successfully!</string>
+    <string name="msg_nome_duplicado">Name already registered!</string>
+    <string name="msg_informe_valor">Enter an amount</string>
+    <string name="msg_selecione_pessoa">Select a person</string>
+    <string name="msg_despesa_lancada">Expense added successfully!</string>
+    <string name="msg_erro">Error: %1$s</string>
+</resources>

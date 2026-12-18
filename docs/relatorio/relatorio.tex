@@ -1,0 +1,118 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{newtxtext}
+\usepackage[top=3cm,left=3cm,bottom=2cm,right=2cm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{url}
+
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\titleformat{\section}{\normalfont\bfseries\MakeUppercase}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalfont\bfseries\MakeUppercase}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+\captionsetup[figure]{font={small,singlespacing},labelsep=endash,skip=4pt}
+\newcommand{\fonte}[1]{\par\vspace{2pt}{\small\singlespacing Fonte: #1\par}}
+
+\newcommand{\telas}[3]{
+  \begin{figure}[H]
+    \centering
+    \caption{#2}
+    \includegraphics[width=#3]{telas/#1}
+    \fonte{capturas de tela do aplicativo, elaboradas pelos autores (2026).}
+  \end{figure}}
+
+\newcommand{\diagrama}[3]{
+  \begin{figure}[H]
+    \centering
+    \caption{#2}
+    \includegraphics[width=#3]{../diagramas/#1}
+    \fonte{elaborado pelos autores (2026).}
+  \end{figure}}
+
+\begin{document}
+
+\begin{center}
+  \singlespacing
+  UNIVERSIDADE TECNOLÓGICA FEDERAL DO PARANÁ\\
+  Campus Pato Branco\\
+  Especialização em Programação para Dispositivos Móveis\\[12pt]
+  Guilherme Deitos e Ruan Felipe Soares\\
+  \textbf{RATEIOCONTA: RELATO DE DESENVOLVIMENTO}
+\end{center}
+
+\section{Planejamento e distribuição das tarefas}
+
+Antes do desenvolvimento, planejamos o projeto e distribuímos as tarefas com o auxílio do Gemini, sob a supervisão dos desenvolvedores. Dividimos o trabalho por camada: o Guilherme ficou com o banco de dados, a regra do rateio e a tela de rateio, e o Ruan, com o menu principal e as telas de cadastro e de despesas. As duas partes se conectam pela interface \textit{ContaRepository}, definida antes do início do código, o que permitiu que cada um trabalhasse sem esperar o outro. Também combinamos uma revisão cruzada, em que cada um revisa o código do outro antes de ele entrar no ramo principal do repositório.
+
+Os diagramas e fluxos foram elaborados pelos autores para servir de documentação do projeto. A Figura~\ref{fig:er} mostra o modelo de dados, a Figura~\ref{fig:classes} mostra a estrutura de classes e a Figura~\ref{fig:sequencia} mostra o fluxo do cálculo do rateio. Durante a implementação, as tabelas \textit{todasAsPessoas} e \textit{pessoaParaRatear}, citadas no enunciado, passaram a se chamar \textit{pessoa} e \textit{rateio} no código, e os diagramas foram atualizados com os nomes utilizados.
+
+\diagrama{er.png}{Modelo de dados\label{fig:er}}{16cm}
+
+\diagrama{classes.png}{Estrutura de classes\label{fig:classes}}{14cm}
+
+\diagrama{sequencia-rateio.png}{Fluxo do cálculo do rateio\label{fig:sequencia}}{14cm}
+
+\section{Evolução das telas}
+
+Nesta seção registramos as telas do aplicativo a cada versão. As capturas foram feitas no emulador do Android Studio, sempre com os mesmos dados de teste, para facilitar a comparação entre as versões. Cada versão indica o \textit{commit} correspondente no repositório.
+
+\subsection{Versão 1: telas iniciais}
+
+Na primeira versão (\textit{commit} 0884cc4), o Ruan montou os \textit{layouts} do menu principal, do cadastro de pessoas e do lançamento de despesas, a navegação entre as telas e a ligação dos componentes com o banco de dados. O Guilherme fez a tela de rateio, com um \textit{adapter} próprio que mostra o nome e o valor de cada pessoa. As telas usavam os componentes padrão do Android com o tema Material 3, sem personalização de cores. A Figura~\ref{fig:v1} mostra essa versão.
+
+\telas{v1.png}{Menu, cadastro, despesas e rateio na versão 1\label{fig:v1}}{14cm}
+
+Ao revisar essa versão com o auxílio do Claude, identificamos alguns problemas de uso. As telas não tinham barra superior nem botão de voltar. Os componentes encostavam nas bordas da tela, porque o ajuste à barra de status substituía o espaçamento definido no \textit{layout}. No menu, os três botões tinham o mesmo peso visual e não indicavam uma ordem de uso.
+
+\subsection{Versão 2: ajustes de interface e tradução}
+
+Para a segunda versão, o Guilherme pediu ao Claude três propostas de ajuste leve, que mantinham as mesmas telas e os mesmos campos e mudavam apenas as cores, o arredondamento dos botões, o espaçamento e a navegação. A Figura~\ref{fig:prototipos} mostra as propostas: a A, verde e com cantos de 12dp; a B, azul e com botões em formato de pílula; e a C, roxa e com o menu em cartões.
+
+\begin{figure}[H]
+  \centering
+  \caption{Propostas de interface para a versão 2}\label{fig:prototipos}
+  \includegraphics[height=17cm]{telas/v2-prototipos.png}
+  \fonte{protótipos elaborados pelos autores com o Claude (2026).}
+\end{figure}
+
+Escolhemos a proposta B com o arredondamento da proposta A e trocamos os \textit{emojis} do protótipo por ícones vetoriais do Android. O tema passou a usar azul como cor principal, os botões ganharam cantos de 12dp e altura de 56dp, e todas as telas ganharam uma barra superior com título e botão de voltar. No menu, os botões ficaram na parte de baixo da tela, ao alcance do polegar, e o botão Ratear conta ficou em destaque como ação principal. Os campos ganharam borda, e o botão Adicionar despesa foi para o rodapé da tela. A Figura~\ref{fig:v2-claro} mostra o resultado.
+
+\telas{v2-claro.png}{Telas da versão 2 no tema claro\label{fig:v2-claro}}{14cm}
+
+Em seguida, testamos o modo escuro no emulador. As cores se adaptaram sem ajustes, e a barra superior continuou azul com texto branco, como mostra a Figura~\ref{fig:v2-escuro}.
+
+\telas{v2-escuro.png}{Telas da versão 2 no tema escuro\label{fig:v2-escuro}}{14cm}
+
+No teste de idioma, encontramos um erro no campo de valor. O teclado numérico mostrava a tecla de vírgula, mas o campo descartava esse caractere, e o valor 12,50 era salvo como 1250. Corrigimos o campo para aceitar vírgula e ponto. Também movemos as mensagens de aviso do código Kotlin para o arquivo \textit{strings.xml} e criamos a tradução para o inglês, mostrada na Figura~\ref{fig:v2-ingles}. O valor continua em reais nos dois idiomas.
+
+\telas{v2-ingles.png}{Telas da versão 2 em inglês\label{fig:v2-ingles}}{14cm}
+
+Na verificação dessa versão (\textit{commit} 5b69d77), a compilação de depuração foi concluída e os testes unitários passaram. Nessa versão, a busca de sugestões de nomes já existia no repositório de dados, mas ainda não estava ligada à tela de cadastro.
+
+\subsection{Versão 3: sugestões de nomes no cadastro}
+
+Na terceira versão, ligamos a busca de sugestões à tela de cadastro, conforme a Questão 2 da atividade. O campo de nome passou a ser um \textit{AutoCompleteTextView}: a cada letra digitada, o componente consulta no banco os nomes já cadastrados que começam com o texto e mostra uma lista de sugestões, sem diferenciar maiúsculas de minúsculas. A Figura~\ref{fig:v3} mostra o funcionamento: ao digitar R, aparece Ruan; ao tocar na sugestão, o nome preenche o campo; e ao digitar d, aparece Deitos.
+
+\telas{v3-sugestoes.png}{Sugestões de nomes na tela de cadastro\label{fig:v3}}{15cm}
+
+Na primeira tentativa, a lista de sugestões não aparecia em alguns casos, porque o filtro interno do componente fechava a lista logo depois da consulta. Resolvemos colocando a consulta ao banco dentro do próprio filtro do componente, que é executado fora da linha de execução principal. Testamos no emulador a sugestão com letra maiúscula e minúscula, a escolha de uma sugestão e um texto sem nenhum nome correspondente.
+
+\end{document}

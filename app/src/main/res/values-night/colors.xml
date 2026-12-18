@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="azul">#FFB3C5FF</color>
+    <color name="sobre_azul">#FF002A78</color>
+    <color name="azul_container">#FF0F44B0</color>
+    <color name="sobre_azul_container">#FFDCE6FF</color>
+    <color name="fundo">#FF121318</color>
+</resources>
