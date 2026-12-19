@@ -1,8 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="azul">#FFB3C5FF</color>
-    <color name="sobre_azul">#FF002A78</color>
-    <color name="azul_container">#FF0F44B0</color>
-    <color name="sobre_azul_container">#FFDCE6FF</color>
-    <color name="fundo">#FF121318</color>
+    <color name="fundo">#1B1333</color>
+    <color name="superficie">#2A1F4D</color>
+    <color name="tinta">#F4F0FF</color>
+    <color name="texto_suave">#CFC6EE</color>
 </resources>

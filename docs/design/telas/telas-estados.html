@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ContaFácil, direção B: estados</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit;color:inherit;box-sizing:border-box;outline:none}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)} }
+@keyframes pula{0%,30%,100%{transform:scale(1)}12%{transform:scale(1.14)}20%{transform:scale(.95)} }
+@keyframes cai{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(120px) rotate(260deg);opacity:0} }
+@keyframes cresce{0%{max-width:64px}30%,100%{max-width:300px} }
+@keyframes confete{0%{transform:translateY(-14px) rotate(0)}100%{transform:translateY(70px) rotate(240deg);opacity:0} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important} }
+</style>
+</head>
+<body>
+<div style="width: 1196px; height: 860px; box-sizing: border-box; padding: 40px 48px; display: flex; gap: 40px; background: #E4DCF7; font-family: 'Bricolage Grotesque', sans-serif; color: #1B1333">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-weight: 700; font-size: 13px; letter-spacing: .08em; color: #3F3466">05 · INÍCIO COM A MESA VAZIA</div>
+<div style="width: 340px; height: 720px; box-sizing: border-box; border-radius: 36px; overflow: hidden; padding: 24px; background: #F4F0FF; display: flex; flex-direction: column; position: relative">
+<div style="display: flex; align-items: center; gap: 10px"><div style="font-weight: 800; font-size: 20px; letter-spacing: -.02em">ContaFácil</div></div>
+<img src="../mascote/cupom-acenando.svg" alt="Nota acenando" style="align-self: center; margin-top: 36px; width: 190px; height: 190px; animation: flutua 3s ease-in-out infinite">
+<h1 style="margin: 12px 0 0; text-align: center; font-weight: 800; font-size: 34px; line-height: 1.05; letter-spacing: -.03em">A mesa está vazia</h1>
+<div style="margin-top: 10px; text-align: center; font-weight: 500; font-size: 16px; line-height: 1.35; color: #3F3466">Comece chamando quem vai dividir a conta.</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 14px">
+<button style="height: 58px; background: #FF9CCB; border: 2.5px solid #1B1333; box-shadow: 4px 4px 0 #1B1333; border-radius: 18px; font-weight: 800; font-size: 18px; animation: pula 4s ease-in-out infinite">Adicionar pessoas</button>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<button disabled style="height: 52px; background: transparent; border: 2.5px dashed #6B6190; color: #3F3466; border-radius: 18px; font-weight: 700; font-size: 15px">Despesa</button>
+<button disabled style="height: 52px; background: transparent; border: 2.5px dashed #6B6190; color: #3F3466; border-radius: 18px; font-weight: 700; font-size: 15px">Ratear conta</button>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-weight: 700; font-size: 13px; letter-spacing: .08em; color: #3F3466">06 · DESPESA SEM NINGUÉM CADASTRADO</div>
+<div style="width: 340px; height: 720px; box-sizing: border-box; border-radius: 36px; overflow: hidden; padding: 24px; background: #F4F0FF; display: flex; flex-direction: column; position: relative">
+<button aria-label="Voltar" style="width: 44px; height: 44px; background: #fff; border: 2.5px solid #1B1333; box-shadow: 3px 3px 0 #1B1333; border-radius: 14px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div style="margin-top: 18px; font-weight: 800; font-size: 38px; line-height: 1.02; letter-spacing: -.03em">Quanto foi?</div>
+<div style="margin-top: 18px; background: #FFD84D; border: 2.5px solid #1B1333; box-shadow: 4px 4px 0 #1B1333; border-radius: 20px; padding: 12px 14px; display: flex; align-items: center; gap: 10px">
+<img src="../mascote/cupom-atencao.svg" alt="" style="flex: none; width: 64px; height: 64px">
+<div style="font-weight: 700; font-size: 15px; line-height: 1.3">Cadastre pelo menos uma pessoa antes de lançar despesas.</div>
+</div>
+<div style="margin-top: 20px; opacity: .45">
+<div style="background: #fff; border: 2.5px solid #1B1333; border-radius: 22px; padding: 14px 18px"><div style="font-weight: 700; font-size: 14px">Valor</div><div style="font-weight: 800; font-size: 44px; line-height: 1.1; letter-spacing: -.04em">R$ 0,00</div></div>
+<div style="margin-top: 16px; height: 56px; box-sizing: border-box; background: #fff; border: 2.5px solid #1B1333; border-radius: 16px; padding: 0 16px; display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 16px"><span style="width: 22px; height: 22px; box-sizing: border-box; border: 2.5px solid #1B1333; border-radius: 6px"></span>Despesa compartilhada</div>
+<div style="margin-top: 16px; height: 56px; box-sizing: border-box; background: #fff; border: 2.5px solid #1B1333; border-radius: 16px; padding: 0 16px; display: flex; align-items: center; font-weight: 700; font-size: 16px">Quem paga</div>
+</div>
+<button style="margin-top: auto; height: 58px; background: #FF9CCB; border: 2.5px solid #1B1333; box-shadow: 4px 4px 0 #1B1333; border-radius: 18px; font-weight: 800; font-size: 18px">Cadastrar pessoas</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-weight: 700; font-size: 13px; letter-spacing: .08em; color: #3F3466">07 · TODOS PAGARAM</div>
+<div style="width: 340px; height: 720px; box-sizing: border-box; border-radius: 36px; overflow: hidden; padding: 24px; background: #F4F0FF; display: flex; flex-direction: column; position: relative">
+<div aria-hidden="true" style="position: absolute; left: 40px; top: 60px; width: 10px; height: 10px; background: #FF9CCB; border: 2px solid #1B1333; animation: cai 2.6s linear 0s infinite"></div><div aria-hidden="true" style="position: absolute; left: 96px; top: 30px; width: 10px; height: 10px; border-radius: 50%; background: #8FB4FF; border: 2px solid #1B1333; animation: cai 2.6s linear 0.5s infinite"></div><div aria-hidden="true" style="position: absolute; left: 250px; top: 50px; width: 10px; height: 10px; background: #C8F169; border: 2px solid #1B1333; animation: cai 2.6s linear 1s infinite"></div><div aria-hidden="true" style="position: absolute; left: 292px; top: 24px; width: 10px; height: 10px; border-radius: 50%; background: #FFB85C; border: 2px solid #1B1333; animation: cai 2.6s linear 1.5s infinite"></div><div aria-hidden="true" style="position: absolute; left: 150px; top: 20px; width: 10px; height: 10px; background: #FFD84D; border: 2px solid #1B1333; animation: cai 2.6s linear 2s infinite"></div><div style="display: flex; justify-content: space-between; align-items: center"><button aria-label="Voltar" style="width: 44px; height: 44px; background: #fff; border: 2.5px solid #1B1333; box-shadow: 3px 3px 0 #1B1333; border-radius: 14px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><img src="../mascote/cupom-comemorando.svg" alt="Nota comemorando" style="width: 96px; height: 96px; animation: flutua 1.2s ease-in-out infinite"></div>
+<div style="margin-top: 6px; font-weight: 800; font-size: 36px; line-height: 1.02; letter-spacing: -.03em">Conta fechada!</div>
+<div style="margin-top: 10px; align-self: flex-start; height: 34px; padding: 0 14px; background: #C8F169; border: 2.5px solid #1B1333; border-radius: 99px; display: flex; align-items: center; font-weight: 700; font-size: 14px">3 de 3 já pagaram</div>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><div style="width: 228px; height: 68px; box-sizing: border-box; overflow: hidden; white-space: nowrap; background: #FF9CCB; border: 2.5px solid #1B1333; box-shadow: 4px 4px 0 #1B1333; border-radius: 18px; padding: 8px 14px; animation: cresce 5s cubic-bezier(.3,1.3,.5,1) 0s infinite"><div style="font-weight: 700; font-size: 14px">José Pereira · pago</div><div style="font-weight: 800; font-size: 22px; letter-spacing: -.02em">R$ 30,00</div></div><button aria-label="José Pereira já pagou" aria-pressed="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #1B1333; color: #fff; border: 2.5px solid #1B1333; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"></path></svg></button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><div style="width: 152px; height: 68px; box-sizing: border-box; overflow: hidden; white-space: nowrap; background: #8FB4FF; border: 2.5px solid #1B1333; box-shadow: 4px 4px 0 #1B1333; border-radius: 18px; padding: 8px 14px; animation: cresce 5s cubic-bezier(.3,1.3,.5,1) 0.15s infinite"><div style="font-weight: 700; font-size: 14px">Maria · pago</div><div style="font-weight: 800; font-size: 22px; letter-spacing: -.02em">R$ 20,00</div></div><button aria-label="Maria já pagou" aria-pressed="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #1B1333; color: #fff; border: 2.5px solid #1B1333; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"></path></svg></button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><div style="width: 152px; height: 68px; box-sizing: border-box; overflow: hidden; white-space: nowrap; background: #C8F169; border: 2.5px solid #1B1333; box-shadow: 4px 4px 0 #1B1333; border-radius: 18px; padding: 8px 14px; animation: cresce 5s cubic-bezier(.3,1.3,.5,1) 0.3s infinite"><div style="font-weight: 700; font-size: 14px">João · pago</div><div style="font-weight: 800; font-size: 22px; letter-spacing: -.02em">R$ 20,00</div></div><button aria-label="João já pagou" aria-pressed="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #1B1333; color: #fff; border: 2.5px solid #1B1333; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"></path></svg></button></div>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+<button style="height: 56px; background: #C8F169; border: 2.5px solid #1B1333; box-shadow: 4px 4px 0 #1B1333; border-radius: 18px; font-weight: 800; font-size: 17px">Começar outra conta</button>
+<button style="height: 52px; background: #fff; border: 2.5px solid #1B1333; border-radius: 18px; font-weight: 800; font-size: 16px">Compartilhar rateio</button>
+</div>
+</div>
+</div>
+
+</div>
+</body>
+</html>

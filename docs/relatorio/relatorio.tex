@@ -72,7 +72,7 @@ Os diagramas e fluxos foram elaborados pelos autores para servir de documentaç�
 
 \section{Evolução das telas}
 
-Nesta seção registramos as telas do aplicativo a cada versão. As capturas foram feitas no emulador do Android Studio, sempre com os mesmos dados de teste, para facilitar a comparação entre as versões. Cada versão indica o \textit{commit} correspondente no repositório.
+Nesta seção registramos as telas do aplicativo a cada versão. As capturas foram feitas no emulador do Android Studio, sempre com os mesmos dados de teste, para facilitar a comparação entre as versões. Cada versão indica o \textit{commit} correspondente no repositório. O código-fonte está disponível em \url{https://github.com/GuilhermeDeitos/RateioConta}.
 
 \subsection{Versão 1: telas iniciais}
 
@@ -80,7 +80,7 @@ Na primeira versão (\textit{commit} 0884cc4), o Ruan montou os \textit{layouts}
 
 \telas{v1.png}{Menu, cadastro, despesas e rateio na versão 1\label{fig:v1}}{14cm}
 
-Ao revisar essa versão com o auxílio do Claude, identificamos alguns problemas de uso. As telas não tinham barra superior nem botão de voltar. Os componentes encostavam nas bordas da tela, porque o ajuste à barra de status substituía o espaçamento definido no \textit{layout}. No menu, os três botões tinham o mesmo peso visual e não indicavam uma ordem de uso.
+Em uma revisão da interface de usuário dessa versão, o Guilherme identificou alguns problemas de uso. As telas não tinham barra superior nem botão de voltar. Os componentes encostavam nas bordas da tela, porque o ajuste à barra de status substituía o espaçamento definido no \textit{layout}. No menu, os três botões tinham o mesmo peso visual e não indicavam uma ordem de uso.
 
 \subsection{Versão 2: ajustes de interface e tradução}
 
@@ -109,10 +109,53 @@ Na verificação dessa versão (\textit{commit} 5b69d77), a compilação de depu
 
 \subsection{Versão 3: sugestões de nomes no cadastro}
 
-Na terceira versão, ligamos a busca de sugestões à tela de cadastro, conforme a Questão 2 da atividade. O campo de nome passou a ser um \textit{AutoCompleteTextView}: a cada letra digitada, o componente consulta no banco os nomes já cadastrados que começam com o texto e mostra uma lista de sugestões, sem diferenciar maiúsculas de minúsculas. A Figura~\ref{fig:v3} mostra o funcionamento: ao digitar R, aparece Ruan; ao tocar na sugestão, o nome preenche o campo; e ao digitar d, aparece Deitos.
+Na terceira versão (\textit{commit} bbc0952), ligamos a busca de sugestões à tela de cadastro, conforme a Questão 2 da atividade. O campo de nome passou a ser um \textit{AutoCompleteTextView}: a cada letra digitada, o componente consulta no banco os nomes já cadastrados que começam com o texto e mostra uma lista de sugestões, sem diferenciar maiúsculas de minúsculas. A Figura~\ref{fig:v3} mostra o funcionamento: ao digitar R, aparece Ruan; ao tocar na sugestão, o nome preenche o campo; e ao digitar d, aparece Deitos.
 
 \telas{v3-sugestoes.png}{Sugestões de nomes na tela de cadastro\label{fig:v3}}{15cm}
 
 Na primeira tentativa, a lista de sugestões não aparecia em alguns casos, porque o filtro interno do componente fechava a lista logo depois da consulta. Resolvemos colocando a consulta ao banco dentro do próprio filtro do componente, que é executado fora da linha de execução principal. Testamos no emulador a sugestão com letra maiúscula e minúscula, a escolha de uma sugestão e um texto sem nenhum nome correspondente.
+
+\subsection{Versão 4: ciclo de vida e casos de borda}
+
+Na quarta versão, conferimos o comportamento do aplicativo nas situações pedidas na atividade e corrigimos os problemas encontrados. Primeiro, verificamos o exemplo do enunciado. Cadastramos José Pereira, Maria e João (no emulador, os nomes foram digitados sem acento) e lançamos duas despesas compartilhadas, de R\$ 45,00 e R\$ 15,00, e uma despesa específica de R\$ 10,00, paga pelo José. A tela de rateio mostrou R\$ 30,00 para o José e R\$ 20,00 para a Maria e para o João, como no enunciado.
+
+Depois, testamos o lançamento de despesas sem nenhuma pessoa cadastrada. Nesse caso, uma despesa compartilhada era salva sem aviso, e a lista ``Quem paga'' ficava vazia. Agora a tela de despesas mostra o aviso ``Cadastre pelo menos uma pessoa antes de lançar despesas'' e desativa o campo de valor, a opção de despesa compartilhada, a lista e o botão. A Figura~\ref{fig:v4-casos} mostra o aviso e o resultado do exemplo do enunciado.
+
+\telas{v4-casos.png}{Aviso sem pessoas cadastradas e rateio do exemplo do enunciado\label{fig:v4-casos}}{8cm}
+
+Por fim, verificamos o ciclo de vida das telas, girando o aparelho com dados preenchidos. Nas três telas, os dados continuaram na tela depois da rotação: o valor digitado, a opção de despesa compartilhada e a pessoa escolhida em ``Quem paga'' na tela de despesas, o nome digitado no cadastro e os valores do rateio. Com a despesa compartilhada marcada, a lista ``Quem paga'' continuou desativada depois da rotação. Nesse teste, encontramos um problema de \textit{layout}: com o aparelho na horizontal, o botão ``Adicionar despesa'' ficava por cima da lista ``Quem paga''. Colocamos o conteúdo da tela dentro de um \textit{ScrollView}. Assim, na horizontal, a tela rola até o botão, como mostra a Figura~\ref{fig:v4-paisagem}. Na vertical, o botão continua no rodapé.
+
+\telas{v4-paisagem.png}{Tela de despesas na horizontal, antes e depois de rolar\label{fig:v4-paisagem}}{15cm}
+
+Na verificação dessa versão, a compilação de depuração foi concluída e os testes unitários passaram.
+
+\subsection{Versão 5: versão final (ContaFácil)}
+
+A versão final foi feita com inteligência artificial em todas as etapas, sob a supervisão dos autores, que escolheram e aprovaram cada resultado. O planejamento, o desenho das telas e a revisão do código ficaram com o Claude, e o mascote, o ícone e a implementação ficaram com o GPT. O objetivo era um redesenho completo, com mais movimento, e uma funcionalidade nova de tamanho pequeno. O aplicativo também mudou de nome, de RateioConta para ContaFácil.
+
+Começamos pelo desenho. O Claude pesquisou referências de aplicativos de divisão de contas e gerou três direções de redesenho. Escolhemos a direção em que a tela inicial representa uma mesa, com o total no centro e as pessoas em volta, e pedimos mais duas variações a partir dela. A variação escolhida usa fundo claro, blocos coloridos com contorno escuro e sombra sem desfoque, e a fonte Bricolage Grotesque. O mascote escolhido foi a Nota, um cupom fiscal com rosto, que também virou o ícone do aplicativo. A Figura~\ref{fig:v5-mascote} mostra as quatro expressões do mascote e o ícone.
+
+\begin{figure}[H]
+  \centering
+  \caption{Mascote Nota e ícone do aplicativo}\label{fig:v5-mascote}
+  \includegraphics[width=12cm]{telas/v5-mascote.png}
+  \fonte{mascote e ícone elaborados pelos autores com o GPT (2026).}
+\end{figure}
+
+A Figura~\ref{fig:v5-claro} mostra as quatro telas. A barra superior azul saiu, e cada tela tem o próprio botão de voltar. No início, cada pessoa cadastrada ocupa um lugar em volta da mesa, e o lugar vago abre o cadastro. Os componentes pedidos na atividade continuam os mesmos: o menu com três opções, o \textit{AutoCompleteTextView} no cadastro, o \textit{CheckBox} de despesa compartilhada, o \textit{Spinner} ``Quem paga'' e o \textit{ListView} com \textit{adapter} próprio no rateio. Na tela de despesas, um texto abaixo do \textit{Spinner} informa quem paga ou quanto fica para cada um. No rateio, o comprimento da barra de cada pessoa acompanha o valor que ela deve.
+
+\telas{v5-claro.png}{Início, cadastro, despesas e rateio na versão final\label{fig:v5-claro}}{14cm}
+
+A funcionalidade nova é o acerto da conta. Na tela de rateio, um botão ao lado de cada pessoa marca que ela já pagou, e um indicador mostra quantas pessoas pagaram. Quando todas pagam, o título muda para ``Conta fechada!'' e aparece o botão ``Começar outra conta'', que apaga as despesas e esvazia a mesa depois de uma confirmação, mas mantém os nomes nas sugestões do cadastro. O botão ``Compartilhar rateio'' envia o resumo em texto para outro aplicativo. No banco de dados, a tabela \textit{rateio} ganhou a coluna \textit{pago}, e a atualização do banco mantém os dados de quem já usava a versão anterior. Ao lançar uma despesa nova, os pagamentos são desmarcados, porque o valor de cada pessoa muda. A Figura~\ref{fig:v5-acerto} mostra a mesa vazia, em que só o botão ``Adicionar pessoas'' fica ativo, e as duas situações do acerto.
+
+\telas{v5-acerto.png}{Mesa vazia, rateio com um pagamento marcado e conta fechada\label{fig:v5-acerto}}{11cm}
+
+O movimento foi feito apenas com os recursos do próprio Android. As pessoas flutuam em volta da mesa, o total é contado até o valor final, as barras do rateio crescem ao abrir a tela e a conta fechada solta confete. Se as animações estiverem desligadas nas configurações do aparelho, as telas aparecem paradas. O tema escuro, mostrado na Figura~\ref{fig:v5-escuro}, e a tradução para o inglês foram mantidos.
+
+\telas{v5-escuro.png}{Telas da versão final no tema escuro\label{fig:v5-escuro}}{14cm}
+
+Na revisão, o Claude leu o código gerado e testou o aplicativo no emulador. A lógica estava correta, e os defeitos encontrados eram visuais: a sombra de dois botões do início saía cortada, os lugares ficavam distribuídos de forma irregular em volta da mesa, o confete quase não aparecia e o campo de valor vazio mostrava apenas ``R\$''. Todos foram corrigidos. Também repetimos nessa versão os testes da versão 4: o exemplo do enunciado, a rotação do aparelho e a atualização por cima da versão anterior, sem perda dos dados.
+
+Por fim, escrevemos 13 testes de instrumentação com o Espresso para as telas de despesas e de rateio, que rodam no emulador e conferem os casos de borda. Na tela de despesas, os testes cobrem a abertura sem nenhuma pessoa cadastrada, os valores vazios, zerados ou malformados, o valor com vírgula e a recriação da tela. Na tela de rateio, cobrem o exemplo do enunciado, a mesa vazia, as pessoas sem despesa, o pagamento que continua marcado ao reabrir a tela e é desmarcado por uma despesa nova, e o cancelamento e a confirmação de ``Começar outra conta''. Na verificação dessa versão, a compilação de depuração foi concluída, e os 7 testes unitários e os 13 testes de instrumentação passaram.
 
 \end{document}

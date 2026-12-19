@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Nota, o cupom de canto rosa, comemorando o pagamento</title>
+<g transform="translate(8 8) scale(0.96875)" fill="none" stroke="#1B1333" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path fill="none" d="M135 244 Q48 278 60 215"/>
+<g transform="translate(0 58)">
+<path fill="#FFFFFF" d="M47 163 C26 138 49 114 67 127 C88 104 115 141 82 165 Q64 180 47 163Z"/>
+</g>
+<g transform="translate(512 0) scale(-1 1)">
+<path fill="none" d="M135 244 Q48 278 60 215"/>
+<g transform="translate(0 58)">
+<path fill="#FFFFFF" d="M47 163 C26 138 49 114 67 127 C88 104 115 141 82 165 Q64 180 47 163Z"/>
+</g>
+</g>
+<g transform="translate(0 17)">
+<path fill="none" d="M193 324 L138 401 M319 324 L395 404"/>
+<g transform="translate(-16 0)">
+<path fill="#8FB4FF" d="M174 385 Q195 403 178 418 L133 449 Q119 458 111 442 C93 406 142 356 174 385Z"/>
+</g>
+<path fill="#8FB4FF" d="M370 414 Q357 405 372 385 C399 350 448 387 443 423 Q441 445 421 438Z"/>
+</g>
+<g transform="translate(0 -8) rotate(4 256 224)">
+<g transform="translate(14 14)">
+<path fill="#1B1333" d="M143 59 H331 L393 121 V373 Q393 392 378 383 L347 364 302 392 256 364 210 392 165 364 134 383 Q119 392 119 373 V83 Q119 59 143 59Z"/>
+</g>
+<path fill="#FFFFFF" d="M143 59 H331 L393 121 V373 Q393 392 378 383 L347 364 302 392 256 364 210 392 165 364 134 383 Q119 392 119 373 V83 Q119 59 143 59Z"/>
+<path fill="#FF9CCB" d="M331 59 V101 Q331 121 351 121 H393Z"/>
+<path fill="none" d="M161 107 H265 M161 142 H220"/>
+<g transform="translate(256 211)">
+<circle cx="-58" cy="0" r="15" fill="#1B1333" stroke="none"/>
+<circle cx="58" cy="0" r="15" fill="#1B1333" stroke="none"/>
+<path fill="#1B1333" d="M-36 23 Q0 29 36 23 C33 83 -33 83 -36 23Z"/>
+<path stroke="none" fill="#FF9CCB" d="M-24 48 Q0 32 24 48 Q0 79 -24 48Z"/>
+</g>
+<path fill="none" d="M162 322 H231"/>
+<circle cx="323" cy="313" r="39" fill="#C8F169" stroke="#1B1333"/>
+<path fill="none" d="M305 313 L319 326 342 300"/>
+</g>
+<path fill="#FF9CCB" d="M71 48 L79 65 96 73 79 81 71 98 63 81 46 73 63 65Z"/>
+<path fill="none" d="M429 52 L417 79 M434 102 L457 93"/>
+</g>
+</svg>

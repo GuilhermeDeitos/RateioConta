@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Naco, a fatia de pizza, sorrindo</title>
+<g transform="translate(8 8) scale(0.96875)" fill="none" stroke="#1B1333" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path fill="none" d="M173 278 Q52 248 65 324"/>
+<path fill="#FFFFFF" d="M46 310 C55 290 85 295 88 319 C104 339 82 354 70 342 C45 353 34 330 46 310Z"/>
+<g transform="translate(512 0) scale(-1 1)">
+<path fill="none" d="M173 278 Q52 248 65 324"/>
+<path fill="#FFFFFF" d="M46 310 C55 290 85 295 88 319 C104 339 82 354 70 342 C45 353 34 330 46 310Z"/>
+</g>
+<path fill="none" d="M231 330 L185 430"/>
+<path fill="#FF9CCB" d="M206 451 Q206 461 193 461 H132 C110 461 115 441 130 430 Q147 416 174 416 Q206 416 206 451Z"/>
+<g transform="translate(512 0) scale(-1 1)">
+<path fill="none" d="M231 330 L185 430"/>
+<path fill="#FF9CCB" d="M206 451 Q206 461 193 461 H132 C110 461 115 441 130 430 Q147 416 174 416 Q206 416 206 451Z"/>
+</g>
+<g transform="translate(13 14)">
+<path fill="#1B1333" d="M101 138 Q256 34 411 138 L291 367 Q256 431 221 367Z"/>
+<path fill="#1B1333" d="M96 171 C60 167 57 122 84 103 Q256 -1 428 103 C459 123 449 167 416 171 Q405 172 386 161 Q256 85 126 161 Q107 172 96 171Z"/>
+</g>
+<path fill="#FFD84D" d="M101 138 Q256 34 411 138 L291 367 Q256 431 221 367Z"/>
+<circle cx="253" cy="140" r="34" fill="#FF9CCB" stroke="#1B1333"/>
+<circle cx="252" cy="324" r="22" fill="#FF9CCB" stroke="#1B1333"/>
+<path fill="#FFB85C" d="M96 171 C60 167 57 122 84 103 Q256 -1 428 103 C459 123 449 167 416 171 Q405 172 386 161 Q256 85 126 161 Q107 172 96 171Z"/>
+<path fill="none" d="M150 71 L170 96 M341 63 L323 90"/>
+<g transform="translate(256 212)">
+<circle cx="-58" cy="0" r="15" fill="#1B1333" stroke="none"/>
+<circle cx="58" cy="0" r="15" fill="#1B1333" stroke="none"/>
+<path fill="none" d="M-29 23 C-21 52 21 52 29 23"/>
+</g>
+</g>
+</svg>

@@ -1,45 +1,28 @@
 package com.example.rateioconta
 
-import android.graphics.Color
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
-import android.widget.ArrayAdapter
-import android.widget.AutoCompleteTextView
-import android.widget.Filter
-import android.widget.Toast
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.google.android.material.appbar.MaterialToolbar
 import com.example.rateioconta.database.ContaRepository
+import com.example.rateioconta.domain.iniciais
 
 class CadastroActivity : AppCompatActivity() {
+    private val repository by lazy { ContaRepository.getInstance(this) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
-        setContentView(R.layout.activity_cadastro)
-        val toolbar = findViewById<View>(R.id.toolbar)
-        val alturaToolbar = toolbar.minimumHeight
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
-            // minHeight conta o padding: soma o topo para a barra ter a mesma altura com ou sem botão voltar
-            toolbar.setPadding(0, systemBars.top, 0, 0)
-            toolbar.minimumHeight = alturaToolbar + systemBars.top
-            insets
-        }
-        findViewById<MaterialToolbar>(R.id.toolbar).setNavigationOnClickListener { finish() }
-
-        val repository = ContaRepository.getInstance(this)
+        prepararTela(R.layout.activity_cadastro)
+        mostrarPessoas()
 
         val etNome = findViewById<AutoCompleteTextView>(R.id.etNome)
         val btnCadastrar = findViewById<Button>(R.id.btnCadastrar)
 
         // O AutoCompleteTextView chama o filtro a cada letra, fora da thread principal; o filtro consulta o banco
-        etNome.setAdapter(object : ArrayAdapter<String>(this, android.R.layout.simple_dropdown_item_1line) {
+        etNome.setAdapter(object : ArrayAdapter<String>(this, R.layout.item_sugestao) {
+            override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup) =
+                super.getView(position, convertView, parent).apply { aplicarPesos() }
+
             override fun getFilter() = object : Filter() {
                 override fun performFiltering(texto: CharSequence?) = FilterResults().apply {
                     val sugestoes = repository.buscarSugestoes(texto?.toString().orEmpty())
@@ -68,13 +51,39 @@ class CadastroActivity : AppCompatActivity() {
                 if (inseriu) {
                     Toast.makeText(this, R.string.msg_pessoa_cadastrada, Toast.LENGTH_SHORT)
                         .show()
-                    etNome.text.clear() // Limpa o campo
+                    etNome.text.clear()
+                    mostrarPessoas(nova = true)
                 } else {
                     Toast.makeText(this, R.string.msg_nome_duplicado, Toast.LENGTH_SHORT).show()
                 }
-            } catch (e: Exception) {
-                Toast.makeText(this, getString(R.string.msg_erro, e.message), Toast.LENGTH_SHORT).show()
+            } catch (_: android.database.SQLException) {
+                Toast.makeText(this, R.string.msg_erro, Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    private fun mostrarPessoas(nova: Boolean = false) {
+        val grade = findViewById<GridLayout>(R.id.grade)
+        val pessoas = repository.listarPessoasRateio()
+        findViewById<TextView>(R.id.naMesa).text = getString(R.string.na_mesa, pessoas.size)
+        grade.removeAllViews()
+        pessoas.forEachIndexed { posicao, pessoa ->
+            val cartao = layoutInflater.inflate(R.layout.item_pessoa, grade, false).apply { aplicarPesos() }
+            cartao.blocoPessoa(posicao)
+            cartao.findViewById<TextView>(R.id.avatar).text = iniciais(pessoa.nome)
+            cartao.findViewById<TextView>(R.id.nome).text = pessoa.nome
+            grade.addView(cartao)
+            if (nova && posicao == pessoas.lastIndex) cartao.pular()
+        }
+        val vazio = layoutInflater.inflate(R.layout.item_pessoa, grade, false).apply { aplicarPesos() } as LinearLayout
+        vazio.setBackgroundResource(R.drawable.bg_vago)
+        vazio.findViewById<View>(R.id.avatar).visibility = View.GONE
+        vazio.gravity = android.view.Gravity.CENTER
+        vazio.findViewById<TextView>(R.id.nome).apply {
+            setText(R.string.lugar)
+            setTextColor(getColor(R.color.texto_suave))
+            gravity = android.view.Gravity.CENTER
+        }
+        grade.addView(vazio)
     }
 }

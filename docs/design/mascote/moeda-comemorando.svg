@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Tostão, a moeda de tênis verdes, comemorando o pagamento</title>
+<g transform="translate(8 8) scale(0.96875)" fill="none" stroke="#1B1333" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path fill="none" d="M121 282 Q48 278 60 156"/>
+<g transform="translate(0 -1)">
+<path fill="#FFFFFF" d="M47 163 C26 138 49 114 67 127 C88 104 115 141 82 165 Q64 180 47 163Z"/>
+</g>
+<g transform="translate(512 0) scale(-1 1)">
+<path fill="none" d="M121 282 Q48 278 60 156"/>
+<g transform="translate(0 -1)">
+<path fill="#FFFFFF" d="M47 163 C26 138 49 114 67 127 C88 104 115 141 82 165 Q64 180 47 163Z"/>
+</g>
+</g>
+<g transform="translate(0 17)">
+<path fill="none" d="M204 330 L138 401 M308 330 L395 404"/>
+<g transform="translate(-16 0)">
+<path fill="#C8F169" d="M174 385 Q195 403 178 418 L133 449 Q119 458 111 442 C93 406 142 356 174 385Z"/>
+</g>
+<path fill="#C8F169" d="M370 414 Q357 405 372 385 C399 350 448 387 443 423 Q441 445 421 438Z"/>
+</g>
+<g transform="translate(0 -16) rotate(-10 256 220)">
+<circle cx="272" cy="239" r="158" fill="#1B1333" stroke="#1B1333"/>
+<circle cx="260" cy="225" r="158" fill="#FFB85C" stroke="#1B1333"/>
+<circle cx="241" cy="215" r="154" fill="#FFD84D" stroke="#1B1333"/>
+<path fill="none" d="M149 156 A110 110 0 0 1 333 156 M158 287 A110 110 0 0 0 324 287"/>
+<g transform="translate(241 203)">
+<circle cx="-58" cy="0" r="15" fill="#1B1333" stroke="none"/>
+<circle cx="58" cy="0" r="15" fill="#1B1333" stroke="none"/>
+<path fill="#1B1333" d="M-36 23 Q0 29 36 23 C33 83 -33 83 -36 23Z"/>
+<path stroke="none" fill="#FF9CCB" d="M-24 48 Q0 32 24 48 Q0 79 -24 48Z"/>
+</g>
+</g>
+<g transform="translate(0 -12)">
+<path fill="#C8F169" d="M71 48 L79 65 96 73 79 81 71 98 63 81 46 73 63 65Z"/>
+<path fill="none" d="M429 52 L417 79 M434 102 L457 93"/>
+</g>
+</g>
+</svg>

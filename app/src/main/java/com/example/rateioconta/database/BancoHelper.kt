@@ -6,14 +6,14 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import com.example.rateioconta.entity.Despesa
 import com.example.rateioconta.entity.Pessoa
-import java.util.Hashtable
+import androidx.core.database.sqlite.transaction
 
 class BancoHelper(context: Context): SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
 
     override fun onCreate(db: SQLiteDatabase) {
         // UNIQUE COLLATE NOCASE: "Ana" e "ana" contam como o mesmo nome, e o banco recusa a repetição
         db.execSQL("CREATE TABLE ${PessoaObj.TABLE} (${PessoaObj.COLUMN_ID} INTEGER PRIMARY KEY AUTOINCREMENT, ${PessoaObj.COLUMN_NAME} TEXT NOT NULL UNIQUE COLLATE NOCASE)")
-        db.execSQL("CREATE TABLE ${RateioObj.TABLE} (${RateioObj.COLUMN_ID} INTEGER PRIMARY KEY AUTOINCREMENT, ${RateioObj.COLUMN_NAME} TEXT NOT NULL UNIQUE COLLATE NOCASE)")
+        db.execSQL("CREATE TABLE ${RateioObj.TABLE} (${RateioObj.COLUMN_ID} INTEGER PRIMARY KEY AUTOINCREMENT, ${RateioObj.COLUMN_NAME} TEXT NOT NULL UNIQUE COLLATE NOCASE, $COLUNA_PAGO)")
         // Os CHECKs são a última barreira: valor > 0, compartilhada é 0/1 (SQLite não tem boolean) -> Ideia do gemini para melhorar a validação.
         db.execSQL(
             "CREATE TABLE ${DespesaObj.TABLE} (" +
@@ -27,27 +27,39 @@ class BancoHelper(context: Context): SQLiteOpenHelper(context, DATABASE_NAME, nu
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS ${PessoaObj.TABLE};")
-        db.execSQL("DROP TABLE IF EXISTS ${RateioObj.TABLE};")
-        db.execSQL("DROP TABLE IF EXISTS ${DespesaObj.TABLE};")
-        onCreate(db)
-
+        if (oldVersion < 2) db.execSQL("ALTER TABLE rateio ADD COLUMN $COLUNA_PAGO")
     }
 
-
     fun inserirPessoa(nome: String): Boolean {
-        try {
-            val db = this.writableDatabase
-            val values = ContentValues()
-            values.put(PessoaObj.COLUMN_NAME, nome)
-            db.insertWithOnConflict(PessoaObj.TABLE, null, values, SQLiteDatabase.CONFLICT_IGNORE) //Tive que adicionar isso pois estava dando erro de duplicidade (Ana e ana por exemplo vinham como duas pessoas diferentes, Gemini me mostrou esse metodo)
-            val id = db.insertWithOnConflict(RateioObj.TABLE, null, values, SQLiteDatabase.CONFLICT_IGNORE)
-            return id != -1L
-        } catch (e: Exception) {
-            return false
+        val dados = ContentValues().apply { put("nome", nome) }
+        var inseriu = false
+        writableDatabase.transaction {
+            // Um nome do histórico pode voltar em outra conta.
+            insertWithOnConflict("pessoa", null, dados, SQLiteDatabase.CONFLICT_IGNORE)
+            inseriu = insertWithOnConflict("rateio", null, dados, SQLiteDatabase.CONFLICT_IGNORE) != -1L
+            if (inseriu) execSQL("UPDATE rateio SET pago = 0")
         }
+        return inseriu
+    }
 
+    fun pessoasQuePagaram(): Set<Long> {
+        val ids = mutableSetOf<Long>()
+        readableDatabase.rawQuery("SELECT id FROM rateio WHERE pago = 1", null).use {
+            while (it.moveToNext()) ids.add(it.getLong(0))
+        }
+        return ids
+    }
 
+    fun marcarPago(pessoaId: Long, pago: Boolean) {
+        val dados = ContentValues().apply { put("pago", pago) }
+        writableDatabase.update("rateio", dados, "id = ?", arrayOf(pessoaId.toString()))
+    }
+
+    fun fecharConta() {
+        writableDatabase.transaction {
+            delete("despesas", null, null)
+            delete("rateio", null, null)
+        }
     }
 
     fun buscarSugestoes(nome: String): List<String> {
@@ -71,13 +83,13 @@ class BancoHelper(context: Context): SQLiteOpenHelper(context, DATABASE_NAME, nu
     fun listarPessoasRateio(): List<Pessoa> {
         val nomes = mutableListOf<Pessoa>()
         this.readableDatabase.query(
-            PessoaObj.TABLE,
-            arrayOf(PessoaObj.COLUMN_ID, PessoaObj.COLUMN_NAME),
+            RateioObj.TABLE,
+            arrayOf(RateioObj.COLUMN_ID, RateioObj.COLUMN_NAME),
             null,
             null,
             null,
             null,
-            "${PessoaObj.COLUMN_ID} ASC"
+            "${RateioObj.COLUMN_ID} ASC"
         ).use { cursor ->
             while (cursor.moveToNext()) {
                 nomes.add(Pessoa(cursor.getLong(0), cursor.getString(1)))
@@ -96,8 +108,10 @@ class BancoHelper(context: Context): SQLiteOpenHelper(context, DATABASE_NAME, nu
             values.putNull("quemPaga")
         }
 
-        val db = this.writableDatabase
-        db.insert(DespesaObj.TABLE, null, values)
+        writableDatabase.transaction {
+            insertOrThrow(DespesaObj.TABLE, null, values)
+            execSQL("UPDATE rateio SET pago = 0")
+        }
     }
 
     fun listarDespesas(): List<Despesa> {
@@ -119,14 +133,10 @@ class BancoHelper(context: Context): SQLiteOpenHelper(context, DATABASE_NAME, nu
         }
     }
 
-
-
-
-
-
     companion object {
         const val DATABASE_NAME = "banco"
-        const val DATABASE_VERSION = 1
+        const val DATABASE_VERSION = 2
+        private const val COLUNA_PAGO = "pago INTEGER NOT NULL DEFAULT 0 CHECK (pago IN (0, 1))"
 
         object PessoaObj {
             const val TABLE = "pessoa"
@@ -153,7 +163,7 @@ class BancoHelper(context: Context): SQLiteOpenHelper(context, DATABASE_NAME, nu
         private var INSTANCE: BancoHelper? = null
         fun getInstance(context: Context) =
             INSTANCE ?: synchronized(this) {
-                INSTANCE ?: BancoHelper(context).also { INSTANCE = it }
+                INSTANCE ?: BancoHelper(context.applicationContext).also { INSTANCE = it }
             }
     }
 

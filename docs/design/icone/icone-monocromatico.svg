@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+<title>Nota, ícone monocromático</title>
+<g transform="translate(15.93 20.2) scale(0.145)" fill="none" stroke="#1B1333" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+<path fill="none" d="M143 59 H331 L393 121 V373 Q393 392 378 383 L347 364 302 392 256 364 210 392 165 364 134 383 Q119 392 119 373 V83 Q119 59 143 59Z"/>
+<path fill="none" d="M331 59 V101 Q331 121 351 121 H393Z"/>
+<path fill="none" d="M161 112 H254"/>
+<g transform="translate(256 211)">
+<circle cx="-58" cy="0" r="19" fill="#1B1333" stroke="none"/>
+<circle cx="58" cy="0" r="19" fill="#1B1333" stroke="none"/>
+<path fill="none" d="M-29 23 C-21 52 21 52 29 23"/>
+</g>
+<path fill="none" d="M162 316 H220"/>
+<circle cx="323" cy="313" r="43" fill="none" stroke="#1B1333"/>
+<path stroke-width="14" fill="none" d="M304 313 L318 327 342 299"/>
+</g>
+</svg>

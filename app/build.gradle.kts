@@ -26,6 +26,10 @@ android {
             }
         }
     }
+    // Os testes de tela rodam com as animações desligadas para não depender de tempo.
+    testOptions {
+        animationsDisabled = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11

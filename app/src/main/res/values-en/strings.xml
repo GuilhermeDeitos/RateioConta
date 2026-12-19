@@ -1,17 +1,14 @@
 <resources>
-    <string name="cadastro_pessoas">People</string>
-    <string name="lancar_despesas">Add expenses</string>
     <string name="ratear_conta">Split the bill</string>
     <string name="voltar">Back</string>
 
     <string name="nome">Name</string>
-    <string name="cadastrar">Register</string>
-    <string name="exemplo_nome">E.g.: Mary</string>
 
     <string name="valor">Amount</string>
     <string name="despesa_compartilhada">Shared expense</string>
     <string name="quem_paga">Who pays</string>
     <string name="adicionar_despesa">Add expense</string>
+    <string name="aviso_sem_pessoas">Add at least one person before adding expenses.</string>
 
     <string name="aviso_rateio_vazio">No one in the split yet.\nAdd people and expenses to see how much each person pays.</string>
 
@@ -21,5 +18,47 @@
     <string name="msg_informe_valor">Enter an amount</string>
     <string name="msg_selecione_pessoa">Select a person</string>
     <string name="msg_despesa_lancada">Expense added successfully!</string>
-    <string name="msg_erro">Error: %1$s</string>
+    <string name="msg_erro">Could not save. Please try again.</string>
+    <string name="app_name">ContaFácil</string>
+    <string name="prefixo_moeda">R$</string>
+    <string name="cadastro_pessoas">People</string>
+    <string name="lancar_despesas">Expense</string>
+    <string name="cadastrar">Add to table</string>
+    <string name="inicio">Ready to split?</string>
+    <string name="vazia">The table is empty</string>
+    <string name="convite">Start by inviting the people sharing the bill.</string>
+    <string name="adicionar">Add people</string>
+    <string name="adicionar_um">Add a person</string>
+    <string name="total">table total</string>
+    <string name="despesas">%1$d expenses</string>
+    <string name="uma_despesa">1 expense</string>
+    <string name="mais">+%1$d</string>
+    <string name="vago">open</string>
+    <string name="lugar">open seat</string>
+    <string name="pessoas">Who’s at\nthe table?</string>
+    <string name="na_mesa">At the table · %1$d</string>
+    <string name="quanto">How much?</string>
+    <string name="zero">0.00</string>
+    <string name="individual">Only %1$s pays this expense.</string>
+    <string name="divisao">%1$d people share this. %2$s each.</string>
+    <string name="sozinho">One person pays %1$s.</string>
+    <string name="cadastro">Add people</string>
+    <string name="cada">Each person pays</string>
+    <string name="fechada">All settled!</string>
+    <string name="progresso">%1$d of %2$d have paid</string>
+    <string name="um_pago">1 of %1$d has paid</string>
+    <string name="pago">%1$s · paid</string>
+    <string name="marcar">%1$s has not paid. Mark as paid.</string>
+    <string name="desmarcar">%1$s has paid. Undo payment.</string>
+    <string name="outra">Start a new bill</string>
+    <string name="confirmar">Clear expenses and empty the table? Names will stay in suggestions.</string>
+    <string name="cancelar">Cancel</string>
+    <string name="compartilhar">Share split</string>
+    <string name="resumo">Table total — %1$s</string>
+    <string name="linha">%1$s — %2$s</string>
+    <string name="linha_paga">%1$s — %2$s (paid)</string>
+    <string name="nota_feliz">Nota celebrating</string>
+    <string name="nota_aviso">Nota pointing out a warning</string>
+    <string name="sinal_mais">+</string>
+    <string name="pagamento">Payment</string>
 </resources>

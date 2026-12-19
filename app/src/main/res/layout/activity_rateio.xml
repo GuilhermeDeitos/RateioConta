@@ -1,52 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".RateioActivity">
-
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        style="@style/Widget.RateioConta.Toolbar"
+    android:layout_height="match_parent">
+    <ListView
+        android:id="@+id/listaRateio"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="?attr/actionBarSize"
-        app:title="@string/ratear_conta"
-        app:navigationContentDescription="@string/voltar"
-        app:navigationIcon="@drawable/ic_voltar" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_height="match_parent"
+        android:paddingHorizontal="22dp"
+        android:divider="@null"
+        android:dividerHeight="0dp" />
+    <com.example.rateioconta.ConfeteView
+        android:id="@+id/confete"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:padding="16dp">
-
-        <ListView
-            android:id="@+id/listaRateio"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:divider="?attr/colorOutlineVariant"
-            android:dividerHeight="1dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/txtAviso"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="@string/aviso_rateio_vazio"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-</LinearLayout>
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
+</FrameLayout>

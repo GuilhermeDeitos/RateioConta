@@ -1,22 +1,16 @@
 <resources>
-    <string name="app_name" translatable="false">RateioConta</string>
-    <string name="cadastro_pessoas">Cadastro de pessoas</string>
-    <string name="lancar_despesas">Lançar despesas</string>
     <string name="ratear_conta">Ratear conta</string>
     <string name="voltar">Voltar</string>
 
     <string name="nome">Nome</string>
-    <string name="cadastrar">Cadastrar</string>
-    <string name="exemplo_nome">Ex.: Maria</string>
 
     <string name="valor">Valor</string>
-    <string name="prefixo_moeda" translatable="false">R$</string>
     <string name="despesa_compartilhada">Despesa compartilhada</string>
     <string name="quem_paga">Quem paga</string>
     <string name="adicionar_despesa">Adicionar despesa</string>
+    <string name="aviso_sem_pessoas">Cadastre pelo menos uma pessoa antes de lançar despesas.</string>
 
     <string name="aviso_rateio_vazio">Nenhuma pessoa no rateio.\nCadastre pessoas e lance despesas para ver quanto cada um paga.</string>
-    <string name="item_rateio" translatable="false">%1$s: %2$s</string>
 
     <string name="msg_digite_nome">Por favor, digite um nome</string>
     <string name="msg_pessoa_cadastrada">Pessoa cadastrada com sucesso!</string>
@@ -24,5 +18,47 @@
     <string name="msg_informe_valor">Informe um valor</string>
     <string name="msg_selecione_pessoa">Selecione a pessoa</string>
     <string name="msg_despesa_lancada">Despesa lançada com sucesso!</string>
-    <string name="msg_erro">Erro: %1$s</string>
+    <string name="msg_erro">Não foi possível salvar. Tente novamente.</string>
+    <string name="app_name">ContaFácil</string>
+    <string name="prefixo_moeda">R$</string>
+    <string name="cadastro_pessoas">Pessoas</string>
+    <string name="lancar_despesas">Despesa</string>
+    <string name="cadastrar">Adicionar à mesa</string>
+    <string name="inicio">Bora dividir?</string>
+    <string name="vazia">A mesa está vazia</string>
+    <string name="convite">Comece chamando quem vai dividir a conta.</string>
+    <string name="adicionar">Adicionar pessoas</string>
+    <string name="adicionar_um">Adicionar pessoa</string>
+    <string name="total">total da mesa</string>
+    <string name="despesas">%1$d despesas</string>
+    <string name="uma_despesa">1 despesa</string>
+    <string name="mais">+%1$d</string>
+    <string name="vago">vago</string>
+    <string name="lugar">lugar vago</string>
+    <string name="pessoas">Quem senta\nà mesa?</string>
+    <string name="na_mesa">Na mesa · %1$d</string>
+    <string name="quanto">Quanto foi?</string>
+    <string name="zero">0,00</string>
+    <string name="individual">Só %1$s paga esta despesa.</string>
+    <string name="divisao">%1$d pessoas dividem. %2$s para cada.</string>
+    <string name="sozinho">Uma pessoa paga %1$s.</string>
+    <string name="cadastro">Cadastrar pessoas</string>
+    <string name="cada">Cada um paga</string>
+    <string name="fechada">Conta fechada!</string>
+    <string name="progresso">%1$d de %2$d já pagaram</string>
+    <string name="um_pago">1 de %1$d já pagou</string>
+    <string name="pago">%1$s · pago</string>
+    <string name="marcar">%1$s ainda não pagou. Marcar como pago.</string>
+    <string name="desmarcar">%1$s já pagou. Desmarcar pagamento.</string>
+    <string name="outra">Começar outra conta</string>
+    <string name="confirmar">Apagar as despesas e esvaziar a mesa? Os nomes continuarão nas sugestões.</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="compartilhar">Compartilhar rateio</string>
+    <string name="resumo">Total da mesa — %1$s</string>
+    <string name="linha">%1$s — %2$s</string>
+    <string name="linha_paga">%1$s — %2$s (pago)</string>
+    <string name="nota_feliz">Nota comemorando</string>
+    <string name="nota_aviso">Nota chamando atenção</string>
+    <string name="sinal_mais">+</string>
+    <string name="pagamento">Pagamento</string>
 </resources>

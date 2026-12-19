@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Nota, o cupom de canto rosa, acenando</title>
+<g transform="translate(8 8) scale(0.96875)" fill="none" stroke="#1B1333" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path fill="none" d="M135 244 Q52 248 65 324"/>
+<path fill="#FFFFFF" d="M46 310 C55 290 85 295 88 319 C104 339 82 354 70 342 C45 353 34 330 46 310Z"/>
+<path fill="none" d="M193 324 L185 430"/>
+<path fill="#8FB4FF" d="M206 451 Q206 461 193 461 H132 C110 461 115 441 130 430 Q147 416 174 416 Q206 416 206 451Z"/>
+<g transform="translate(512 0) scale(-1 1)">
+<path fill="none" d="M193 324 L185 430"/>
+<path fill="#8FB4FF" d="M206 451 Q206 461 193 461 H132 C110 461 115 441 130 430 Q147 416 174 416 Q206 416 206 451Z"/>
+</g>
+<path d="M373 246 Q457 254 453 169"/>
+<path fill="#FFFFFF" d="M431 171 C410 155 414 132 430 139 L440 147 C435 111 459 103 466 128 C492 116 494 153 474 172 Q454 189 431 171Z"/>
+<path d="M424 98 Q410 83 412 63 M458 88 Q452 68 462 52"/>
+<g transform="rotate(-5 256 224)">
+<g transform="translate(14 14)">
+<path fill="#1B1333" d="M143 59 H331 L393 121 V373 Q393 392 378 383 L347 364 302 392 256 364 210 392 165 364 134 383 Q119 392 119 373 V83 Q119 59 143 59Z"/>
+</g>
+<path fill="#FFFFFF" d="M143 59 H331 L393 121 V373 Q393 392 378 383 L347 364 302 392 256 364 210 392 165 364 134 383 Q119 392 119 373 V83 Q119 59 143 59Z"/>
+<path fill="#FF9CCB" d="M331 59 V101 Q331 121 351 121 H393Z"/>
+<path fill="none" d="M161 107 H265 M161 142 H220"/>
+<g transform="translate(256 211)">
+<circle cx="-58" cy="0" r="15" fill="#1B1333" stroke="none"/>
+<circle cx="58" cy="0" r="15" fill="#1B1333" stroke="none"/>
+<path fill="#1B1333" d="M-36 23 Q0 29 36 23 C33 83 -33 83 -36 23Z"/>
+<path stroke="none" fill="#FF9CCB" d="M-24 48 Q0 32 24 48 Q0 79 -24 48Z"/>
+
+</g>
+<path fill="none" d="M162 322 H231"/>
+<circle cx="323" cy="313" r="39" fill="#C8F169" stroke="#1B1333"/>
+<path fill="none" d="M305 313 L319 326 342 300"/>
+</g>
+</g>
+</svg>

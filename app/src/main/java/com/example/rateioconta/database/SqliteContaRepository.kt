@@ -30,6 +30,11 @@ class SqliteContaRepository(context: Context) : ContaRepository {
         banco.adicionarDespesa(despesa)
     }
 
+    override fun listarDespesas(): List<Despesa> = banco.listarDespesas()
+    override fun pessoasQuePagaram(): Set<Long> = banco.pessoasQuePagaram()
+    override fun marcarPago(pessoaId: Long, pago: Boolean) = banco.marcarPago(pessoaId, pago)
+    override fun fecharConta() = banco.fecharConta()
+
     override fun ratear(): List<Pair<Pessoa, Double>> {
         val despesas = banco.listarDespesas()
         val pessoas = listarPessoasRateio()

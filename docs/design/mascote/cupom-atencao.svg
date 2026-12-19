@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Nota, o cupom de canto rosa, pedindo atenção</title>
+<g transform="translate(8 8) scale(0.96875)" fill="none" stroke="#1B1333" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path fill="none" d="M135 244 Q52 248 65 324"/>
+<path fill="#FFFFFF" d="M46 310 C55 290 85 295 88 319 C104 339 82 354 70 342 C45 353 34 330 46 310Z"/>
+<path fill="none" d="M193 324 L185 430"/>
+<path fill="#8FB4FF" d="M206 451 Q206 461 193 461 H132 C110 461 115 441 130 430 Q147 416 174 416 Q206 416 206 451Z"/>
+<g transform="translate(512 0) scale(-1 1)">
+<path fill="none" d="M193 324 L185 430"/>
+<path fill="#8FB4FF" d="M206 451 Q206 461 193 461 H132 C110 461 115 441 130 430 Q147 416 174 416 Q206 416 206 451Z"/>
+</g>
+<path d="M369 257 Q467 290 462 212"/>
+<path fill="#FFFFFF" d="M428 211 Q410 189 430 182 L438 182 V171 C438 153 463 153 463 171 V182 C497 174 485 222 461 222 Q441 224 428 211Z"/>
+<path fill="#FFD84D" d="M430 44 C428 17 477 17 473 44 L465 79 Q452 87 439 79Z"/>
+<circle fill="#FFD84D" cx="452" cy="116" r="12"/>
+<g transform="translate(14 14)">
+<path fill="#1B1333" d="M143 59 H331 L393 121 V373 Q393 392 378 383 L347 364 302 392 256 364 210 392 165 364 134 383 Q119 392 119 373 V83 Q119 59 143 59Z"/>
+</g>
+<path fill="#FFFFFF" d="M143 59 H331 L393 121 V373 Q393 392 378 383 L347 364 302 392 256 364 210 392 165 364 134 383 Q119 392 119 373 V83 Q119 59 143 59Z"/>
+<path fill="#FF9CCB" d="M331 59 V101 Q331 121 351 121 H393Z"/>
+<path fill="none" d="M161 107 H265 M161 142 H220"/>
+<g transform="translate(256 211)">
+<circle cx="-58" cy="0" r="15" fill="#1B1333" stroke="none"/>
+<circle cx="58" cy="0" r="15" fill="#1B1333" stroke="none"/>
+<path d="M-20 26 Q0 46 20 26 M-78 -27 Q-64 -27 -51 -38 M51 -38 Q64 -27 78 -27"/>
+</g>
+<path fill="none" d="M162 322 H231"/>
+<circle cx="323" cy="313" r="39" fill="#C8F169" stroke="#1B1333"/>
+<path fill="none" d="M305 313 L319 326 342 300"/>
+</g>
+</svg>

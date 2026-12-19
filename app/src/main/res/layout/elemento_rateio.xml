@@ -1,32 +1,50 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/colorSurfaceContainerLowest"
-    android:padding="16dp">
-
-    <TextView
-        android:id="@+id/tvNomeElementoRateio"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingBottom="9dp">
+    <LinearLayout
+        android:id="@+id/barra"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="16dp"
-        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-        app:layout_constraintEnd_toStartOf="@+id/tvValorElementoRateio"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="José Pereira" />
-
-    <TextView
-        android:id="@+id/tvValorElementoRateio"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-        android:textColor="?attr/colorPrimary"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="R$ 30,00" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:layout_height="80dp"
+        android:orientation="vertical"
+        android:layout_weight="1"
+        android:paddingHorizontal="14dp"
+        android:gravity="center_vertical">
+        <TextView
+            android:id="@+id/tvNomeElementoRateio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Rotulo"
+            android:textSize="15sp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="@color/sobre_cor" />
+        <TextView
+            android:id="@+id/tvValorElementoRateio"
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            style="@style/Destaque"
+            android:textSize="24sp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="@color/sobre_cor"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="9sp"
+            android:autoSizeMaxTextSize="24sp" />
+    </LinearLayout>
+    <Space
+        android:id="@+id/resto"
+        android:layout_width="0dp"
+        android:layout_height="1dp" />
+    <ImageButton
+        android:id="@+id/visto"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="10dp"
+        android:focusable="false"
+        android:contentDescription="@string/pagamento"
+        android:src="@drawable/ic_visto"
+        android:background="@drawable/bg_avatar" />
+</LinearLayout>

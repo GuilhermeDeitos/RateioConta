@@ -1,70 +1,76 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".CadastroActivity">
-
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        style="@style/Widget.RateioConta.Toolbar"
+    android:fillViewport="true">
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="?attr/actionBarSize"
-        app:title="@string/cadastro_pessoas"
-        app:navigationContentDescription="@string/voltar"
-        app:navigationIcon="@drawable/ic_voltar" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:orientation="vertical"
         android:padding="24dp">
-
+        <ImageButton
+            android:id="@+id/voltar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_voltar"
+            android:contentDescription="@string/voltar"
+            android:background="@drawable/bg_bloco_branco"
+            android:stateListAnimator="@animator/pressionar"
+            android:paddingBottom="4dp"
+            android:paddingEnd="4dp"
+            android:paddingStart="0dp" />
         <TextView
-            android:id="@+id/textView"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:labelFor="@id/etNome"
+            style="@style/Destaque"
+            android:text="@string/pessoas"
+            android:textSize="34sp"
+            android:layout_marginTop="16dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Rotulo"
             android:text="@string/nome"
+            android:textSize="14sp"
+            android:labelFor="@id/etNome"
+            android:layout_marginTop="18dp" />
+        <AutoCompleteTextView
+            android:id="@+id/etNome"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            style="@style/Rotulo"
+            android:textSize="20sp"
+            android:layout_marginTop="6dp"
+            android:paddingHorizontal="16dp"
+            android:completionThreshold="1"
+            android:inputType="textPersonName|textCapWords"
+            android:background="@drawable/bg_bloco_branco"
+            android:popupBackground="@drawable/bg_popup" />
+        <TextView
+            android:id="@+id/naMesa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Destaque"
             android:textSize="16sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilNome"
-            style="@style/Widget.RateioConta.Campo"
-            android:layout_width="0dp"
+            android:layout_marginTop="20dp" />
+        <GridLayout
+            android:id="@+id/grade"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:placeholderText="@string/exemplo_nome"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/textView">
-
-            <AutoCompleteTextView
-                android:id="@+id/etNome"
-                style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:completionThreshold="1"
-                android:inputType="textPersonName|textCapWords" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <Button
+            android:columnCount="2"
+            android:layout_marginHorizontal="-5dp"
+            android:layout_marginTop="6dp" />
+        <Space
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+        <android.widget.Button
             android:id="@+id/btnCadastrar"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            style="@style/Botao"
             android:text="@string/cadastrar"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tilNome" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-</LinearLayout>
+            android:background="@drawable/bg_bloco_rosa"
+            android:layout_marginTop="14dp" />
+    </LinearLayout>
+</ScrollView>

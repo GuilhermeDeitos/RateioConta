@@ -1,108 +1,168 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".DespesasActivity">
-
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        style="@style/Widget.RateioConta.Toolbar"
+    android:fillViewport="true">
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="?attr/actionBarSize"
-        app:title="@string/lancar_despesas"
-        app:navigationContentDescription="@string/voltar"
-        app:navigationIcon="@drawable/ic_voltar" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:orientation="vertical"
         android:padding="24dp">
-
+        <ImageButton
+            android:id="@+id/voltar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_voltar"
+            android:contentDescription="@string/voltar"
+            android:background="@drawable/bg_bloco_branco"
+            android:stateListAnimator="@animator/pressionar"
+            android:paddingBottom="4dp"
+            android:paddingEnd="4dp"
+            android:paddingStart="0dp" />
         <TextView
-            android:id="@+id/textView2"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:labelFor="@id/etValor"
-            android:text="@string/valor"
-            android:textSize="16sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilValor"
-            style="@style/Widget.RateioConta.Campo"
-            android:layout_width="0dp"
+            style="@style/Destaque"
+            android:text="@string/quanto"
+            android:textSize="38sp"
+            android:layout_marginTop="16dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:prefixText="@string/prefixo_moeda"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/textView2">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etValor"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:id="@+id/txtSemPessoas"
+            android:visibility="gone"
+            android:background="@drawable/bg_bloco_amarelo"
+            android:padding="14dp"
+            android:layout_marginTop="16dp">
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:src="@drawable/mascote_nota_atencao"
+                android:importantForAccessibility="yes"
+                android:contentDescription="@string/nota_aviso" />
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:digits="0123456789,."
-                android:inputType="numberDecimal" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <CheckBox
-            android:id="@+id/checkBox"
-            android:layout_width="0dp"
+                style="@style/Rotulo"
+                android:text="@string/aviso_sem_pessoas"
+                android:textSize="15sp"
+                android:textColor="@color/sobre_cor"
+                android:layout_marginStart="10dp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/campos"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:minHeight="48dp"
-            android:text="@string/despesa_compartilhada"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tilValor" />
-
-        <TextView
-            android:id="@+id/textView3"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:labelFor="@id/spinner"
-            android:text="@string/quem_paga"
-            android:textSize="16sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/checkBox" />
-
-        <FrameLayout
-            android:id="@+id/caixaSpinner"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_campo"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/textView3">
-
-            <Spinner
-                android:id="@+id/spinner"
+            android:orientation="vertical"
+            android:layout_marginTop="18dp">
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="56dp" />
-        </FrameLayout>
-
-        <Button
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="@drawable/bg_bloco_branco">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Rotulo"
+                    android:text="@string/valor"
+                    android:textSize="14sp"
+                    android:labelFor="@id/etValor" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/Destaque"
+                        android:text="@string/prefixo_moeda"
+                        android:textSize="22sp"
+                        android:layout_marginEnd="8dp" />
+                    <EditText
+                        android:id="@+id/etValor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/Destaque"
+                        android:background="@null"
+                        android:textSize="60sp"
+                        android:inputType="numberDecimal"
+                        android:importantForAutofill="no"
+                        android:digits="0123456789,."
+                        android:hint="@string/zero"
+                        tools:ignore="LabelFor"
+                        android:singleLine="true"
+                        android:padding="0dp" />
+                </LinearLayout>
+            </LinearLayout>
+            <android.widget.CheckBox
+                android:id="@+id/checkBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Rotulo"
+                android:button="@null"
+                android:drawableStart="@drawable/caixa"
+                android:drawablePadding="12dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:minHeight="64dp"
+                android:background="@drawable/bg_bloco_branco"
+                android:text="@string/despesa_compartilhada"
+                android:layout_marginTop="18dp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Destaque"
+                android:text="@string/quem_paga"
+                android:textSize="16sp"
+                android:labelFor="@id/spinner"
+                android:layout_marginTop="16dp" />
+            <FrameLayout
+                android:id="@+id/caixaSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="68dp"
+                android:background="@drawable/bg_bloco_branco"
+                android:layout_marginTop="8dp">
+                <Spinner
+                    android:id="@+id/spinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:popupBackground="@drawable/bg_popup"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="36dp"
+                    android:spinnerMode="dropdown" />
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_seta"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="16dp"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+            <TextView
+                android:id="@+id/apoio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Corpo"
+                android:textSize="14sp"
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+        <Space
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+        <android.widget.Button
             android:id="@+id/button"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            style="@style/Botao"
             android:text="@string/adicionar_despesa"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-</LinearLayout>
+            android:background="@drawable/bg_bloco_lima"
+            android:layout_marginTop="14dp" />
+    </LinearLayout>
+</ScrollView>

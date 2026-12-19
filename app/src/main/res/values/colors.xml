@@ -1,13 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-
-    <color name="azul">#FF1F5EDB</color>
-    <color name="sobre_azul">#FFFFFFFF</color>
-    <color name="azul_container">#FFDCE6FF</color>
-    <color name="sobre_azul_container">#FF0B2A6B</color>
-    <color name="fundo">#FFF6F8FC</color>
-    <!-- Barra superior fica azul escuro nos dois modos, com ícones claros -->
-    <color name="barra">#FF1F5EDB</color>
+    <color name="fundo">#F4F0FF</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="tinta">#1B1333</color>
+    <color name="texto_suave">#3F3466</color>
+    <color name="lima">#C8F169</color>
+    <color name="rosa">#FF9CCB</color>
+    <color name="azul">#8FB4FF</color>
+    <color name="laranja">#FFB85C</color>
+    <color name="amarelo">#FFD84D</color>
+    <color name="sobre_cor">#1B1333</color>
 </resources>

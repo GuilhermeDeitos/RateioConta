@@ -1,61 +1,224 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".MainActivity">
-
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        style="@style/Widget.RateioConta.Toolbar"
+    android:fillViewport="true">
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="?attr/actionBarSize"
-        app:title="@string/app_name" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:orientation="vertical"
         android:padding="24dp">
-
-        <Button
-            android:id="@+id/btnCadastroPessoas"
-            style="@style/Widget.RateioConta.Botao.Tonal"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="@string/cadastro_pessoas"
-            app:icon="@drawable/ic_pessoa"
-            app:layout_constraintBottom_toTopOf="@id/btnLancarDespesas"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <Button
-            android:id="@+id/btnLancarDespesas"
-            style="@style/Widget.RateioConta.Botao.Tonal"
-            android:layout_width="0dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <ImageView
+                android:id="@+id/nota"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:src="@drawable/mascote_nota_neutro"
+                android:importantForAccessibility="no"
+                android:layout_marginEnd="10dp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Destaque"
+                android:text="@string/app_name"
+                android:textSize="20sp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/mesaVazia"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="@string/lancar_despesas"
-            app:icon="@drawable/ic_despesa"
-            app:layout_constraintBottom_toTopOf="@id/btnRatearConta"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <Button
-            android:id="@+id/btnRatearConta"
-            android:layout_width="0dp"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="190dp"
+                android:layout_height="190dp"
+                android:src="@drawable/mascote_nota_acenando"
+                android:importantForAccessibility="no"
+                android:layout_gravity="center"
+                android:layout_marginTop="32dp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Destaque"
+                android:text="@string/vazia"
+                android:textSize="34sp"
+                android:gravity="center"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Corpo"
+                android:text="@string/convite"
+                android:textSize="16sp"
+                android:gravity="center"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/mesaAtiva"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/ratear_conta"
-            app:icon="@drawable/ic_rateio"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-</LinearLayout>
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Destaque"
+                android:text="@string/inicio"
+                android:textSize="38sp"
+                android:layout_marginTop="16dp" />
+            <FrameLayout
+                android:id="@+id/cena"
+                android:layout_width="match_parent"
+                android:layout_height="348dp"
+                android:layout_marginTop="8dp">
+                <LinearLayout
+                    android:id="@+id/mesa"
+                    android:layout_width="174dp"
+                    android:layout_height="174dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_mesa"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:paddingHorizontal="14dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/Rotulo"
+                        android:text="@string/total"
+                        android:textSize="13sp"
+                        android:textColor="@color/sobre_cor"
+                        android:gravity="center"
+                        android:layout_gravity="center_horizontal" />
+                    <TextView
+                        android:id="@+id/total"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        style="@style/Destaque"
+                        android:textSize="34sp"
+                        android:textColor="@color/sobre_cor"
+                        android:gravity="center"
+                        android:layout_gravity="center_horizontal"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="10sp"
+                        android:autoSizeMaxTextSize="34sp" />
+                    <TextView
+                        android:id="@+id/quantidade"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/Corpo"
+                        android:textSize="13sp"
+                        android:textColor="@color/sobre_cor"
+                        android:gravity="center"
+                        android:layout_gravity="center_horizontal" />
+                </LinearLayout>
+                <FrameLayout
+                    android:id="@+id/lugares"
+                    android:clipChildren="false"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </FrameLayout>
+        </LinearLayout>
+        <Space
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+        <LinearLayout
+            android:id="@+id/acoesVazias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <android.widget.Button
+                android:id="@+id/adicionar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Botao"
+                android:text="@string/adicionar"
+                android:background="@drawable/bg_bloco_rosa"
+                android:layout_marginTop="14dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <android.widget.Button
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    style="@style/Botao"
+                    android:text="@string/lancar_despesas"
+                    android:background="@drawable/bg_vago"
+                    android:layout_marginTop="14dp"
+                    android:enabled="false"
+                    android:textColor="@color/texto_suave"
+                    android:textSize="15sp"
+                    android:minHeight="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="10dp" />
+                <android.widget.Button
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    style="@style/Botao"
+                    android:text="@string/ratear_conta"
+                    android:background="@drawable/bg_vago"
+                    android:layout_marginTop="14dp"
+                    android:enabled="false"
+                    android:textColor="@color/texto_suave"
+                    android:textSize="15sp"
+                    android:minHeight="52dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/acoes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <android.widget.Button
+                    android:id="@+id/btnCadastroPessoas"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    style="@style/Botao"
+                    android:text="@string/cadastro_pessoas"
+                    android:background="@drawable/bg_acao_pessoas"
+                    android:layout_marginTop="14dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="10dp"
+                    android:minHeight="88dp"
+                    android:gravity="start|bottom"
+                    android:paddingHorizontal="14dp"
+                    android:paddingBottom="16dp"
+                    android:textSize="17sp" />
+                <android.widget.Button
+                    android:id="@+id/btnLancarDespesas"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    style="@style/Botao"
+                    android:text="@string/lancar_despesas"
+                    android:background="@drawable/bg_acao_despesa"
+                    android:layout_marginTop="14dp"
+                    android:layout_weight="1"
+                    android:minHeight="88dp"
+                    android:gravity="start|bottom"
+                    android:paddingHorizontal="14dp"
+                    android:paddingBottom="16dp"
+                    android:textSize="17sp" />
+            </LinearLayout>
+            <android.widget.Button
+                android:id="@+id/btnRatearConta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Botao"
+                android:text="@string/ratear_conta"
+                android:background="@drawable/bg_bloco_lima"
+                android:layout_marginTop="14dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

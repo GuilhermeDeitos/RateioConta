@@ -1,0 +1,69 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="20dp"
+    android:paddingBottom="16dp">
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageButton
+            android:id="@+id/voltar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_voltar"
+            android:contentDescription="@string/voltar"
+            android:background="@drawable/bg_bloco_branco"
+            android:stateListAnimator="@animator/pressionar"
+            android:paddingBottom="4dp"
+            android:paddingEnd="4dp"
+            android:paddingStart="0dp" />
+        <ImageView
+            android:id="@+id/nota"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:src="@drawable/mascote_nota_neutro"
+            android:importantForAccessibility="no"
+            android:layout_gravity="end" />
+    </FrameLayout>
+    <TextView
+        android:id="@+id/titulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/Destaque"
+        android:text="@string/cada"
+        android:textSize="36sp"
+        android:layout_marginTop="10dp" />
+    <TextSwitcher
+        android:id="@+id/progresso"
+        android:layout_width="wrap_content"
+        android:layout_height="34dp"
+        android:background="@drawable/bg_pilula"
+        android:layout_marginTop="12dp"
+        android:paddingHorizontal="14dp"
+        android:accessibilityLiveRegion="polite">
+        <TextView
+            style="@style/Rotulo"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:textColor="@color/sobre_cor"
+            android:textSize="14sp" />
+        <TextView
+            style="@style/Rotulo"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:textColor="@color/sobre_cor"
+            android:textSize="14sp" />
+    </TextSwitcher>
+    <TextView
+        android:id="@+id/txtAviso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/Corpo"
+        android:text="@string/aviso_rateio_vazio"
+        android:textSize="16sp"
+        android:layout_marginTop="18dp"
+        android:visibility="gone" />
+</LinearLayout>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Naco, a fatia de pizza, comemorando o pagamento</title>
+<g transform="translate(8 8) scale(0.96875)" fill="none" stroke="#1B1333" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path fill="none" d="M173 278 Q48 278 60 252"/>
+<g transform="translate(0 95)">
+<path fill="#FFFFFF" d="M47 163 C26 138 49 114 67 127 C88 104 115 141 82 165 Q64 180 47 163Z"/>
+</g>
+<g transform="translate(512 0) scale(-1 1)">
+<path fill="none" d="M173 278 Q48 278 60 252"/>
+<g transform="translate(0 95)">
+<path fill="#FFFFFF" d="M47 163 C26 138 49 114 67 127 C88 104 115 141 82 165 Q64 180 47 163Z"/>
+</g>
+</g>
+<g transform="translate(0 17)">
+<path fill="none" d="M231 330 L138 401 M281 330 L395 404"/>
+<g transform="translate(-16 0)">
+<path fill="#FF9CCB" d="M174 385 Q195 403 178 418 L133 449 Q119 458 111 442 C93 406 142 356 174 385Z"/>
+</g>
+<path fill="#FF9CCB" d="M370 414 Q357 405 372 385 C399 350 448 387 443 423 Q441 445 421 438Z"/>
+</g>
+<g transform="translate(0 0) rotate(-5 256 215)">
+<g transform="translate(13 14)">
+<path fill="#1B1333" d="M101 138 Q256 34 411 138 L291 367 Q256 431 221 367Z"/>
+<path fill="#1B1333" d="M96 171 C60 167 57 122 84 103 Q256 -1 428 103 C459 123 449 167 416 171 Q405 172 386 161 Q256 85 126 161 Q107 172 96 171Z"/>
+</g>
+<path fill="#FFD84D" d="M101 138 Q256 34 411 138 L291 367 Q256 431 221 367Z"/>
+<circle cx="253" cy="140" r="34" fill="#FF9CCB" stroke="#1B1333"/>
+<circle cx="252" cy="324" r="22" fill="#FF9CCB" stroke="#1B1333"/>
+<path fill="#FFB85C" d="M96 171 C60 167 57 122 84 103 Q256 -1 428 103 C459 123 449 167 416 171 Q405 172 386 161 Q256 85 126 161 Q107 172 96 171Z"/>
+<path fill="none" d="M150 71 L170 96 M341 63 L323 90"/>
+<g transform="translate(256 212)">
+<circle cx="-58" cy="0" r="15" fill="#1B1333" stroke="none"/>
+<circle cx="58" cy="0" r="15" fill="#1B1333" stroke="none"/>
+<path fill="#1B1333" d="M-36 23 Q0 29 36 23 C33 83 -33 83 -36 23Z"/>
+<path stroke="none" fill="#FF9CCB" d="M-24 48 Q0 32 24 48 Q0 79 -24 48Z"/>
+</g>
+</g>
+<path fill="none" d="M54 66 L69 83 M411 62 L421 42 M448 78 L466 72"/>
+</g>
+</svg>

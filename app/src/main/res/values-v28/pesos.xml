@@ -1,0 +1,11 @@
+<resources>
+    <style name="Corpo" parent="BaseCorpo">
+        <item name="android:fontVariationSettings">\'wght\' 500</item>
+    </style>
+    <style name="Rotulo" parent="BaseRotulo">
+        <item name="android:fontVariationSettings">\'wght\' 700</item>
+    </style>
+    <style name="Destaque" parent="BaseDestaque">
+        <item name="android:fontVariationSettings">\'wght\' 800</item>
+    </style>
+</resources>

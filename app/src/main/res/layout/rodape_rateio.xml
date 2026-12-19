@@ -1,0 +1,26 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="22dp">
+    <android.widget.Button
+        android:id="@+id/outra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/Botao"
+        android:text="@string/outra"
+        android:background="@drawable/bg_bloco_lima"
+        android:layout_marginTop="14dp"
+        android:visibility="gone" />
+    <android.widget.Button
+        android:id="@+id/compartilhar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/Botao"
+        android:text="@string/compartilhar"
+        android:background="@drawable/bg_bloco_branco"
+        android:layout_marginTop="14dp"
+        android:textColor="@color/tinta"
+        android:drawableStart="@drawable/ic_compartilhar"
+        android:textSize="17sp" />
+</LinearLayout>

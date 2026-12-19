@@ -1,0 +1,10 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_bloco_rosa" />
+    <item
+        android:drawable="@drawable/ic_pessoa"
+        android:width="22dp"
+        android:height="22dp"
+        android:gravity="top|start"
+        android:left="14dp"
+        android:top="14dp" />
+</layer-list>
